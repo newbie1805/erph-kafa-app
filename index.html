@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="e-RPH KAFA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Sistem e-RPH KAFA</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6d28d9;--primary-dark:#5b21b6;--soft:#f5f3ff;--accent:#d97706;--text:#1e1b4b;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--ok:#16a34a;--r:14px;--sh:0 10px 25px -5px rgba(30,27,75,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f5f3ff;color:var(--text);line-height:1.6;min-height:100vh}
+.navbar{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:12px 20px}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--primary-dark);cursor:pointer}
+.brand-badge{background:var(--primary);color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:10px;font:600 .9rem inherit;font-family:inherit;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}.btn-outline:hover{background:#f1f5f9}
+.btn-accent{background:var(--accent);color:#fff}.btn-danger{background:var(--danger);color:#fff}
+.btn-full{width:100%;padding:13px}.btn-sm{padding:6px 12px;font-size:.82rem}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(135deg,#6d28d9,#be185d);color:#fff;padding:70px 24px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.2;margin-bottom:14px;font-weight:800}
+.hero p{max-width:640px;margin:0 auto 26px;opacity:.93}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.container{max-width:1100px;margin:0 auto;padding:44px 24px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:16px;backdrop-filter:blur(6px)}
+.card h3{margin-bottom:6px}
+.muted{color:var(--muted);font-size:.9rem}
+.auth-wrapper{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
+.auth-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:30px;width:100%;max-width:430px;box-shadow:var(--sh)}
+.auth-card h2{margin-bottom:6px}.auth-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.auth-switch{text-align:center;margin-top:16px;font-size:.9rem;color:var(--muted)}.auth-switch a{color:var(--primary);font-weight:700;cursor:pointer}
+.form-group{margin-bottom:14px}.form-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px}
+.form-control{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem;background:#fff}
+.form-control:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(109,40,217,.14)}
+textarea.form-control{font-family:'Noto Naskh Arabic','Plus Jakarta Sans',serif;font-size:1.02rem}
+.dash{max-width:1180px;margin:22px auto;padding:0 20px}
+.tabs .btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.lbl{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.rph-text{white-space:pre-wrap;font-family:'Noto Naskh Arabic','Plus Jakarta Sans',serif;font-size:1.05rem;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:4px 0 10px}
+details{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#fff}summary{cursor:pointer;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
+#toast{position:fixed;bottom:22px;right:22px;background:#1e293b;color:#fff;padding:13px 18px;border-radius:12px;display:none;z-index:9999;max-width:340px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+#toast.error{background:var(--danger)}#toast.success{background:var(--ok)}
+/* WALLPAPER (selepas log masuk) */
+body.app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%237c3aed' stroke-opacity='.13' stroke-width='1.4'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3C/g%3E%3C/svg%3E")}
+body.app{background-attachment:fixed}
+body.wp1{background:radial-gradient(60% 50% at 8% 0%,#fde68a99,transparent),radial-gradient(50% 50% at 96% 14%,#f9a8d4aa,transparent),radial-gradient(70% 60% at 50% 108%,#c4b5fdcc,transparent),linear-gradient(160deg,#fdf4ff,#eef2ff)}
+body.wp2{background:radial-gradient(60% 50% at 10% 0%,#7dd3fcaa,transparent),radial-gradient(55% 50% at 95% 20%,#a5b4fcaa,transparent),radial-gradient(70% 60% at 40% 110%,#bae6fdcc,transparent),linear-gradient(160deg,#f0f9ff,#eef2ff)}
+body.wp3{background:radial-gradient(60% 50% at 5% 0%,#fecdd3bb,transparent),radial-gradient(55% 50% at 100% 10%,#fed7aabb,transparent),radial-gradient(70% 60% at 50% 110%,#fbcfe8cc,transparent),linear-gradient(160deg,#fff1f2,#fff7ed)}
+body.wp4{background:radial-gradient(60% 50% at 10% 0%,#cbd5e1aa,transparent),radial-gradient(55% 50% at 95% 15%,#ddd6feaa,transparent),linear-gradient(160deg,#f8fafc,#eef2f7)}
+/* PRATONTON CETAK */
+#pv{position:fixed;inset:0;background:#fff;z-index:500;display:none;flex-direction:column}
+#pv .bar{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#faf5ff}
+#pv select{padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-family:inherit}
+#pv iframe{flex:1;border:0;background:#cbd5e1}
+.notice{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:.88rem}
+.pend{background:#fffbeb;border:1px solid #fcd34d}
+.inst{display:inline-flex}
+/* ===== WALLPAPER 3D (log masuk & daftar) ===== */
+#bg3d{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;background:radial-gradient(80% 60% at 18% 8%,#7c3aed 0%,transparent 60%),radial-gradient(70% 60% at 88% 92%,#db2777 0%,transparent 62%),radial-gradient(50% 40% at 80% 12%,#f59e0b55 0%,transparent 70%),linear-gradient(135deg,#1e1b4b,#312e81 48%,#4c1d95)}
+body.auth #bg3d{display:block}
+body.auth{background:#1e1b4b}
+#bg3d .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
+#bg3d .g1{width:340px;height:340px;left:-80px;top:20%;background:#a78bfa}
+#bg3d .g2{width:300px;height:300px;right:-60px;top:55%;background:#f472b6;animation-delay:-6s}
+#bg3d .g3{width:220px;height:220px;left:45%;top:-60px;background:#fbbf24;opacity:.3;animation-delay:-3s}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(40px,-30px,0)}}
+#bg3d .stage{position:absolute;inset:0;perspective:900px;perspective-origin:50% 40%}
+#bg3d .cw{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);transform-style:preserve-3d;transform:translate3d(calc(var(--mx,0)*var(--p)*-1px),calc(var(--my,0)*var(--p)*-1px),0);transition:transform .3s ease-out}
+#bg3d .cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin var(--d) linear infinite;animation-delay:var(--dl);will-change:transform}
+#bg3d .cube i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.6);background:linear-gradient(135deg,var(--c1),var(--c2));opacity:.5;box-shadow:inset 0 0 24px rgba(255,255,255,.4)}
+#bg3d .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+#bg3d .cube i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+#bg3d .cube i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+#bg3d .cube i:nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--s)/2))}
+#bg3d .cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+#bg3d .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes spin{from{transform:rotateX(0) rotateY(0) rotateZ(0)}to{transform:rotateX(360deg) rotateY(360deg) rotateZ(180deg)}}
+#bg3d .star{position:absolute;width:min(46vw,260px);aspect-ratio:1;transform-style:preserve-3d;animation:flip 16s ease-in-out infinite alternate;opacity:.9}
+#bg3d .star:before,#bg3d .star:after{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.07);box-shadow:0 0 30px rgba(255,255,255,.25),inset 0 0 30px rgba(255,255,255,.15)}
+#bg3d .star:after{transform:rotate(45deg)}
+#bg3d .s1{right:7%;top:12%}#bg3d .s2{left:6%;bottom:8%;width:min(36vw,190px);animation-delay:-8s}
+@keyframes flip{from{transform:rotateY(-38deg) rotateX(20deg) rotateZ(0)}to{transform:rotateY(38deg) rotateX(-14deg) rotateZ(25deg)}}
+body.auth .navbar{background:rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.2)}
+body.auth .brand,body.auth .nav-actions .btn-outline{color:#fff}
+body.auth .nav-actions .btn-outline{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+body.auth .auth-wrapper{position:relative;z-index:1}
+body.auth .auth-card{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 25px 60px -10px rgba(0,0,0,.45)}
+#ins{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:700;display:none;align-items:center;justify-content:center;padding:20px}
+#ins .box{background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%}
+@media (prefers-reduced-motion:reduce){#bg3d .cube,#bg3d .star,#bg3d .glow{animation:none}}
+/* ===== TELEFON ===== */
+.navbar{padding-top:max(12px,env(safe-area-inset-top))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:640px){
+  .navbar{padding-left:12px;padding-right:12px}.nav-inner{gap:6px}
+  #navUser{width:100%;justify-content:space-between}#navUserName{display:none}
+  .dash{padding:0 10px;margin:12px auto}.container{padding:28px 14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px}.tabs .btn{white-space:nowrap;flex:0 0 auto}
+  .btn{min-height:44px}.btn-sm{min-height:40px}
+  .form-control,select.form-control,textarea.form-control{font-size:16px}
+  .hero{padding:46px 18px}.auth-card{padding:22px}.card{padding:16px}
+  #pv .bar{gap:6px;padding:8px}#pv select{flex:1 1 42%}
+  #toast{left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:none}
+}
+.rules{font-size:.82rem;margin:-6px 0 14px;line-height:1.5}.rules div{color:#b91c1c}.rules div.ok{color:#15803d}
+.badge{font-size:.68rem;font-weight:700;border-radius:6px;padding:2px 7px;vertical-align:middle}.badge.d{background:#fef3c7;color:#92400e}.badge.t{background:#dcfce7;color:#166534}
+</style>
+</head>
+<body>
+<div id="bg3d" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="star s1"></div><div class="star s2"></div><div class="stage" id="stage"></div></div>
+<nav class="navbar"><div class="nav-inner">
+  <div class="brand" onclick="S.token?goHome():navigate('landing')"><div class="brand-badge">📖</div><span>e-RPH KAFA</span></div>
+  <div class="nav-actions" id="navGuest"><button class="btn btn-outline btn-sm inst" onclick="installApp()">📲 Pasang App</button><button class="btn btn-outline" onclick="navigate('login')">Log Masuk</button><button class="btn btn-primary" onclick="navigate('register')">Daftar</button></div>
+  <div class="nav-actions" id="navUser" style="display:none">
+    <span id="navUserName" class="muted" style="font-weight:600"></span>
+    <select id="wpSel" class="form-control" style="width:auto;padding:6px 10px" onchange="setWp(this.value)" title="Wallpaper">
+      <option value="wp1">🌅 Senja</option><option value="wp2">🌊 Lautan</option><option value="wp3">🌸 Mawar</option><option value="wp4">🪞 Kristal</option></select>
+    <button class="btn btn-outline btn-sm" onclick="navigate('pw')">Kata Laluan</button>
+    <button class="btn btn-outline btn-sm inst" onclick="installApp()">📲 Pasang App</button><button class="btn btn-danger btn-sm" onclick="handleLogout()">Log Keluar</button>
+  </div>
+</div></nav>
+
+<section id="view-landing" class="view active">
+  <div class="hero"><h1>Sistem e-RPH KAFA</h1>
+    <p>Sediakan Rancangan Pengajaran Harian KAFA dengan pantas: tampal RPH sedia ada, susun, edit, dan cetak dalam reka bentuk rasmi lengkap dengan muka hadapan dan biodata guru.</p>
+    <div class="row" style="justify-content:center"><button class="btn btn-accent" style="padding:14px 28px" onclick="navigate('register')">Daftar Akaun</button><button class="btn btn-outline" style="padding:14px 24px" onclick="navigate('login')">Log Masuk</button><button class="btn btn-outline inst" style="padding:14px 24px" onclick="installApp()">📲 Pasang App di Telefon</button></div></div>
+  <div class="container"><div class="grid-3">
+    <div class="card"><h3>📥 Tampal RPH</h3><p class="muted">Salin dari PDF, Word atau Excel, tampal sekali, semak, dan simpan.</p></div>
+    <div class="card"><h3>🎨 Reka Bentuk Formal</h3><p class="muted">4 tema warna dan 2 gaya (Klasik &amp; Moden), Jawi atau Rumi.</p></div>
+    <div class="card"><h3>🖨️ Siap Cetak A4</h3><p class="muted">Muka hadapan, biodata guru dan halaman RPH dua sesi sehelai.</p></div>
+  </div></div>
+</section>
+
+<section id="view-login" class="view"><div class="auth-wrapper"><div class="auth-card">
+  <h2>Log Masuk</h2><p class="sub">Masukkan ID pengguna dan kata laluan anda.</p>
+  <div id="lNote" class="notice" style="display:none"></div>
+  <form onsubmit="doLogin(event)">
+    <div class="form-group"><label>ID pengguna</label><input class="form-control" id="lId" required autocomplete="username" autocapitalize="none"></div>
+    <div class="form-group"><label>Kata laluan</label><input class="form-control" id="lPass" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary btn-full">Log Masuk</button></form>
+  <div class="auth-switch">Belum ada akaun? <a onclick="navigate('register')">Daftar</a></div>
+</div></div></section>
+
+<section id="view-register" class="view"><div class="auth-wrapper"><div class="auth-card">
+  <h2>Daftar Akaun</h2><p class="sub">Pilih ID pengguna anda sendiri. Emel tidak diperlukan. Akaun diaktifkan selepas disahkan oleh pemilik sistem.</p>
+  <form onsubmit="doRegister(event)">
+    <div class="form-group"><label>Nama penuh</label><input class="form-control" id="rNama" required></div>
+    <div class="form-group"><label>ID pengguna (4–20 aksara: a-z, 0-9, . _ -)</label><input class="form-control" id="rId" required pattern="[a-zA-Z0-9._-]{4,20}" autocapitalize="none" autocomplete="username"></div>
+    <div class="form-group" id="rKodBox" style="display:none"><label>Kod jemputan</label><input class="form-control" id="rKod"></div>
+    <div class="form-group"><label>No. telefon (pilihan)</label><input class="form-control" id="rTel" type="tel"></div>
+    <div class="form-group"><label>Kata laluan (kuat)</label><input class="form-control" id="rPass" type="password" required autocomplete="new-password" oninput="rules('rPass','rRules')"></div><div id="rRules" class="rules"></div>
+    <button class="btn btn-primary btn-full">Daftar</button></form>
+  <div class="auth-switch">Sudah ada akaun? <a onclick="navigate('login')">Log masuk</a></div>
+</div></div></section>
+
+<section id="view-pw" class="view"><div class="auth-wrapper"><div class="auth-card">
+  <h2>Tukar Kata Laluan</h2><p class="sub">Gunakan kata laluan yang kuat dan tidak digunakan di tempat lain.</p>
+  <div id="pwNote" class="notice" style="display:none"></div>
+  <form onsubmit="doChangePw(event)">
+    <div class="form-group"><label>Kata laluan lama</label><input class="form-control" id="pOld" type="password" required></div>
+    <div class="form-group"><label>Kata laluan baharu (kuat)</label><input class="form-control" id="pNew" type="password" required autocomplete="new-password" oninput="rules('pNew','pRules')"></div><div id="pRules" class="rules"></div>
+    <button class="btn btn-primary btn-full">Simpan</button></form>
+  <div class="auth-switch" id="pwBack"><a onclick="goHome()">&larr; Kembali</a></div>
+</div></div></section>
+
+<section id="view-app" class="view"><div class="dash">
+  <div class="card row tabs" id="tabs"></div>
+  <div id="p-lib" style="display:none">
+    <div class="card row">
+      <select class="form-control" id="fDarjah" style="width:auto" onchange="loadLib()"><option value="">Semua darjah</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <select class="form-control" id="fSubjek" style="width:auto" onchange="loadLib()"><option value="">Semua subjek</option></select>
+      <input class="form-control" id="fQ" placeholder="Cari tajuk..." style="flex:1;min-width:160px" onchange="loadLib()">
+    </div><div id="libBar" class="card row" style="display:none"></div><div id="libList"></div></div>
+  <div id="p-mine" style="display:none">
+    <div class="card row"><button class="btn btn-primary" onclick="printSel()">🖨️ Pratonton &amp; Cetak (yang dipilih)</button>
+      <button class="btn btn-outline" onclick="selAll(true)">Pilih semua</button><button class="btn btn-outline" onclick="selAll(false)">Kosongkan</button></div>
+    <div id="mineList"></div></div>
+  <div id="p-paste" style="display:none"><div class="card">
+    <h3 id="pTitle"></h3>
+    <p class="muted" style="margin:6px 0 10px">Salin teks RPH dari <b>PDF</b> atau <b>Word</b> (Ctrl+C), tampal di bawah (Ctrl+V), kemudian tekan <b>Semak</b>. Sistem cuba mengenal label (Mata Pelajaran, Tajuk, Objektif, Aktiviti, dll.; Rumi atau Jawi). Jadual Word/Excel (tab) turut dikenali dengan susunan lajur:
+      <i>darjah, subjek, minggu, tarikh, bidang, tajuk besar, tajuk kecil, objektif, set induksi, alat/bahan, kemahiran, aktiviti, pentaksiran, refleksi</i>. Anda boleh membetulkan setiap RPH sebelum simpan.</p>
+    <textarea class="form-control" id="pText" rows="9" dir="auto" placeholder="Tampal RPH di sini..."></textarea>
+    <div class="row" style="margin-top:10px">
+      <select class="form-control" id="pDarjah" style="width:auto"><option value="">Darjah lalai</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <input class="form-control" id="pSubjek" placeholder="Mata pelajaran lalai (jika tiada)" style="width:240px" dir="auto">
+      <button class="btn btn-outline" onclick="previewImport()">Semak</button>
+      <button class="btn btn-primary" id="pBtn" onclick="doImport()" disabled>Simpan Semua</button></div>
+    <div id="pInfo" style="margin:10px 0;font-size:.92rem"></div><div id="pList"></div></div></div>
+  <div id="p-profil" style="display:none"><div class="card"><h3>Latar Belakang / Biodata Guru</h3>
+    <p class="muted" style="margin-bottom:12px">Digunakan untuk muka hadapan dan halaman biodata RPH. Semua ruangan boleh dikosongkan.</p>
+    <div class="grid2" id="pfForm"></div>
+    <div class="row"><button class="btn btn-primary" onclick="saveProfil()">Simpan Profil</button><button class="btn btn-outline" onclick="openBook([])">👁️ Pratonton Muka Hadapan &amp; Biodata</button></div></div></div>
+  <div id="p-bank" style="display:none"><div class="card"><h3>Bank RPH Siap</h3><p class="muted" style="margin:6px 0 10px">RPH yang sudah siap dalam fail <b>BankRPH*.gs</b> (Apps Script) dimuat ke pustaka dengan satu tekan. Sesi yang sudah ada tidak digandakan; set yang disemak semula akan menggantikan versi lama.</p><label class="row" style="margin-bottom:6px"><input type="checkbox" id="bDraf" checked> <span>Muat sebagai <b>DRAF</b> (disorok daripada guru sehingga anda semak dan terbitkan di tab Semak &amp; Baiki)</span></label><div id="bankList"></div></div></div>
+  <div id="p-edit" style="display:none">
+    <div class="card"><h3>Status penerbitan</h3><p class="muted" style="margin:4px 0 8px">RPH berstatus <b>DRAF</b> hanya kelihatan kepada anda. Semak dan baiki ejaan Jawi dahulu, kemudian terbitkan kepada guru.</p><div id="sumList"></div></div>
+    <div class="card"><h3>Cari &amp; Ganti ejaan (banyak RPH sekali gus)</h3><p class="muted" style="margin:4px 0 8px">Mengikut penapis darjah/subjek di bawah. Tekan <b>Pratonton</b> dahulu untuk melihat bilangan yang terjejas.</p>
+      <div class="row"><input id="rCari" class="form-control" dir="auto" placeholder="Ejaan salah" style="flex:1;min-width:150px"><input id="rGanti" class="form-control" dir="auto" placeholder="Ejaan betul" style="flex:1;min-width:150px"><button class="btn btn-outline" onclick="repGo(true)">Pratonton</button><button class="btn btn-primary" onclick="repGo(false)">Ganti semua</button></div><div id="rInfo" class="muted" style="margin-top:8px"></div></div>
+    <div class="card row">
+      <select class="form-control" id="eDarjah" style="width:auto" onchange="loadEdit(0)"><option value="">Semua darjah</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <select class="form-control" id="eSubjek" style="width:auto" onchange="loadEdit(0)"><option value="">Semua subjek</option></select>
+      <select class="form-control" id="eStatus" style="width:auto" onchange="loadEdit(0)"><option value="">Semua status</option><option value="DRAF">Draf</option><option value="TERBIT">Terbit</option></select>
+      <input class="form-control" id="eQ" placeholder="Cari..." style="flex:1;min-width:140px" onchange="loadEdit(0)"></div>
+    <div id="eBar" class="muted" style="margin:0 4px 8px"></div><div id="eList"></div><div id="ePage" class="row" style="margin:10px 0"></div>
+  </div>
+  <div id="p-users" style="display:none"><div class="card"><h3>Senarai Pengguna</h3><div id="uMsg" class="muted" style="margin:6px 0"></div><div id="uList"></div></div></div>
+</div></section>
+
+<div id="pv"><div class="bar">
+  <b>Pratonton</b>
+  <select id="oTema" onchange="rerender()"></select>
+  <select id="oGaya" onchange="rerender()"><option value="k">Gaya Klasik (bingkai)</option><option value="m">Gaya Moden (bersih)</option></select>
+  <select id="oDir" onchange="rerender()"><option value="jawi">Jawi (kanan→kiri)</option><option value="rumi">Rumi (kiri→kanan)</option></select>
+  <label><input type="checkbox" id="oCover" checked onchange="rerender()"> Muka hadapan</label>
+  <label><input type="checkbox" id="oBio" checked onchange="rerender()"> Biodata</label>
+  <span style="flex:1"></span>
+  <button class="btn btn-primary btn-sm" onclick="doPrint()">🖨️ Cetak / Simpan PDF</button>
+  <button class="btn btn-outline btn-sm" onclick="openTab()">📱 Buka tab baharu (telefon)</button>
+  <button class="btn btn-outline btn-sm" onclick="$('pv').style.display='none'">Tutup</button>
+</div><iframe id="pvFrame"></iframe></div>
+<div id="ins"><div class="box"><h3>📲 Pasang sebagai aplikasi</h3><div id="insTxt" class="muted" style="margin:10px 0 14px;line-height:1.7"></div><button class="btn btn-primary btn-full" onclick="$('ins').style.display='none'">Faham</button></div></div>
+<div id="toast"></div>
+<script>
+const START = '<?= startView ?>';
+let API_URL = ''; // kosong dalam Apps Script; untuk GitHub Pages ditetapkan melalui config.js
+const S = { token: localStorage.getItem('erph_t') || '', device: localStorage.getItem('erph_d') || '', role: '', user: null, profil: {}, mine: [], imp: [], bookList: [] };
+if (!S.device) { S.device = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random(); localStorage.setItem('erph_d', S.device); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const FIELDS = [['darjah', 'Darjah (1-5)'], ['subjek', 'Mata pelajaran'], ['minggu', 'Minggu'], ['tarikh_ajar', 'Tarikh'], ['hari', 'Hari'], ['masa', 'Masa'], ['kelas', 'Kelas'], ['bidang', 'Bidang'], ['tajuk_besar', 'Tajuk besar'], ['tajuk', 'Tajuk kecil'],
+  ['objektif', 'Objektif', 1], ['set_induksi', 'Set induksi', 1], ['bbm', 'Alat / bahan bantu mengajar', 1], ['kemahiran', 'Kemahiran', 1], ['aktiviti', 'Aktiviti', 1], ['pentaksiran', 'Pentaksiran', 1], ['refleksi', 'Refleksi', 1]];
+const SHOW = ['bidang', 'tajuk_besar', 'objektif', 'set_induksi', 'bbm', 'kemahiran', 'aktiviti', 'pentaksiran', 'refleksi'];
+const PF = [['nama_guru', 'Nama guru'], ['no_kp', 'No. kad pengenalan (pilihan)'], ['mula_khidmat', 'Tarikh mula berkhidmat'], ['kelulusan', 'Kelulusan / pendidikan tertinggi'], ['no_tel', 'No. telefon'], ['alamat', 'Alamat tempat tinggal'],
+  ['nama_sekolah', 'Nama sekolah'], ['kod_sekolah', 'Kod sekolah'], ['alamat_sekolah', 'Alamat sekolah'], ['tel_sekolah', 'No. telefon sekolah'], ['guru_besar', 'Nama guru besar'], ['penyelaras', 'Nama guru penyelaras KAFA'],
+  ['kelas_kafa', 'Kelas'], ['tahun', 'Tahun'], ['institusi', 'Institusi / jabatan (atas muka hadapan)']];
+
+function toast(m, t) { const e = $('toast'); e.textContent = m; e.className = t || ''; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 4500); }
+function navigate(v) { document.querySelectorAll('.view').forEach(e => e.classList.remove('active')); $('view-' + v).classList.add('active'); document.body.classList.toggle('auth', v === 'login' || v === 'register'); window.scrollTo(0, 0); }
+function showNav(on) { $('navGuest').style.display = on ? 'none' : 'flex'; $('navUser').style.display = on ? 'flex' : 'none'; }
+function busy(ev, on) { const b = ev.target.querySelector('button'); if (b) b.disabled = on; }
+function setWp(w) { ['wp1', 'wp2', 'wp3', 'wp4'].forEach(x => document.body.classList.remove(x)); document.body.classList.add(w); $('wpSel').value = w; localStorage.setItem('erph_wp', w); }
+
+function call(action, payload) {
+  const body = JSON.stringify({ action, payload: payload || {}, token: S.token, deviceId: S.device });
+  return new Promise((res, rej) => {
+    const done = txt => { const r = JSON.parse(txt); if (r.ok) return res(r); if (/^Sesi/.test(r.error) && S.token) clearSession(); rej(new Error(r.error)); };
+    if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(done).withFailureHandler(e => rej(new Error(e.message))).api(body);
+    else fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).then(r => r.text()).then(done).catch(rej);
+  });
+}
+function clearSession() { S.token = ''; S.role = ''; S.user = null; localStorage.removeItem('erph_t'); showNav(false); document.body.className = ''; navigate('login'); }
+async function handleLogout() { try { await call('logout'); } catch (e) {} clearSession(); navigate('landing'); }
+function enter(r) {
+  S.role = r.role; S.user = r.user; S.profil = r.profil || {}; S.tukar = !!r.tukar; $('navUserName').textContent = r.user.nama;
+  showNav(true); document.body.classList.add('app'); setWp(localStorage.getItem('erph_wp') || 'wp1'); buildTabs(); navigate('app'); if (S.tukar) forcePw();
+}
+function goHome() { navigate('app'); }
+// ----- dasar kata laluan kuat (sama dengan pelayan; pelayan tetap pengawal akhir)
+const PW_COMMON = ['password', 'passw0rd', 'katalaluan', 'katasandi', 'admin', 'qwert', 'asdfg', 'zxcv', 'letmein', 'welcome', 'iloveyou', 'abc123', 'kafa', 'erph', 'sekolah', 'cikgu', 'guru', 'malaysia', 'allah', 'islam', 'sirah', 'ibadah', 'rahsia', 'login', 'master', '2025', '2026', '2027'];
+function weakPw(l, ctx) {
+  if (PW_COMMON.some(w => l.indexOf(w) > -1) || /(.)\1\1/.test(l)) return true;
+  for (let i = 0; i < l.length - 3; i++) { const a = l.charCodeAt(i), b = l.charCodeAt(i + 1), c = l.charCodeAt(i + 2), d = l.charCodeAt(i + 3); if ((b - a === 1 && c - b === 1 && d - c === 1) || (a - b === 1 && b - c === 1 && c - d === 1)) return true; }
+  const flat = l.replace(/\s+/g, '');
+  return (ctx || []).some(x => { x = String(x || '').toLowerCase().replace(/\s+/g, ''); return x.length >= 4 && flat.indexOf(x) > -1; });
+}
+function rules(inId, outId) {
+  const pw = $(inId).value, ctx = inId === 'rPass' ? [$('rId').value].concat($('rNama').value.split(/\s+/)) : [S.user && S.user.id_pengguna].concat(((S.user && S.user.nama) || '').split(/\s+/));
+  const rs = [['Sekurang-kurangnya 10 aksara', pw.length >= 10], ['Huruf besar dan huruf kecil', /[a-z]/.test(pw) && /[A-Z]/.test(pw)], ['Sekurang-kurangnya satu nombor', /\d/.test(pw)], ['Sekurang-kurangnya satu simbol (! @ # $ %)', /[^A-Za-z0-9]/.test(pw)], ['Bukan perkataan lazim, urutan (1234, abcd), aksara berulang, atau nama / ID anda', pw.length > 0 && !weakPw(pw.toLowerCase(), ctx)]];
+  $(outId).innerHTML = rs.map(r => '<div class="' + (r[1] ? 'ok' : '') + '">' + (r[1] ? '✔ ' : '✖ ') + r[0] + '</div>').join('');
+  return rs.every(r => r[1]);
+}
+function forcePw() { navigate('pw'); const n = $('pwNote'); n.textContent = 'Kata laluan anda tidak memenuhi syarat keselamatan. Sila tukar kepada kata laluan yang kuat sebelum meneruskan.'; n.style.display = 'block'; $('pwBack').style.display = 'none'; rules('pNew', 'pRules'); }
+async function doRegister(ev) {
+  ev.preventDefault();
+  if (!rules('rPass', 'rRules')) return toast('Kata laluan belum memenuhi syarat keselamatan.', 'error');
+  busy(ev, true);
+  try { const r = await call('register', { nama: $('rNama').value, id: $('rId').value, kod: $('rKod').value, telefon: $('rTel').value, password: $('rPass').value }); $('lId').value = $('rId').value.toLowerCase(); const n = $('lNote'); n.textContent = r.message; n.style.display = 'block'; $('rPass').value = ''; navigate('login'); }
+  catch (e) { toast(e.message, 'error'); } busy(ev, false);
+}
+async function doLogin(ev) {
+  ev.preventDefault(); busy(ev, true);
+  try { const r = await call('login', { id: $('lId').value, password: $('lPass').value, deviceName: (navigator.platform || 'Pelayar') + ' / web' }); S.token = r.token; localStorage.setItem('erph_t', r.token); $('lPass').value = ''; $('lNote').style.display = 'none'; enter(await call('getSessionProfile')); }
+  catch (e) { toast(e.message, 'error'); } busy(ev, false);
+}
+async function doChangePw(ev) {
+  ev.preventDefault();
+  if (!rules('pNew', 'pRules')) return toast('Kata laluan baharu belum memenuhi syarat keselamatan.', 'error');
+  busy(ev, true);
+  try { const r = await call('changePassword', { lama: $('pOld').value, baru: $('pNew').value }); toast(r.message, 'success'); $('pOld').value = $('pNew').value = ''; S.tukar = false; $('pwNote').style.display = 'none'; $('pwBack').style.display = 'block'; $('pRules').innerHTML = ''; goHome(); }
+  catch (e) { toast(e.message, 'error'); } busy(ev, false);
+}
+
+/* ---------- TAB ---------- */
+function buildTabs() {
+  const t = S.role === 'SUPER_ADMIN' ? [['users', 'Pengguna'], ['bank', 'Bank RPH'], ['edit', 'Semak & Baiki'], ['paste', 'Tampal ke Pustaka']] : [['lib', 'Pustaka RPH'], ['mine', 'RPH Saya'], ['paste', 'Tampal RPH'], ['profil', 'Profil & Cetak']];
+  $('tabs').innerHTML = t.map(x => '<button class="btn btn-outline" id="tb-' + x[0] + '" onclick="showTab(\'' + x[0] + '\')">' + x[1] + '</button>').join('');
+  showTab(t[0][0]);
+}
+function showTab(n) {
+  ['lib', 'mine', 'paste', 'profil', 'users', 'bank', 'edit'].forEach(x => { $('p-' + x).style.display = x === n ? 'block' : 'none'; const b = $('tb-' + x); if (b) b.classList.toggle('on', x === n); });
+  ({ lib: loadLib, mine: loadMine, paste: initPaste, profil: renderProfil, users: loadUsers, bank: loadBank, edit: loadEdit })[n]();
+}
+function secs(r) { return SHOW.filter(k => r[k]).map(k => '<div class="lbl">' + esc((FIELDS.find(f => f[0] === k) || [0, k])[1]) + '</div><div class="rph-text" dir="auto">' + esc(r[k]) + '</div>').join(''); }
+function head(r) { return '<b dir="auto">' + (r.tajuk_besar && r.tajuk_besar !== r.tajuk ? esc(r.tajuk_besar) + ' › ' : '') + esc(r.tajuk) + '</b> <span class="muted">Darjah ' + esc(r.darjah) + ' • ' + esc(r.subjek) + (r.minggu ? ' • Minggu ' + esc(r.minggu) : '') + '</span>'; }
+function fieldsHtml(o, F) { return '<div class="grid2">' + (F || FIELDS).map(f => '<div class="form-group"><label>' + f[1] + '</label>' + (f[2] ? '<textarea class="form-control" rows="4" dir="auto" data-k="' + f[0] + '">' : '<input class="form-control" dir="auto" data-k="' + f[0] + '" value="' + esc(o[f[0]]) + '">') + (f[2] ? esc(o[f[0]]) + '</textarea>' : '') + '</div>').join('') + '</div>'; }
+
+/* ---------- PUSTAKA & RPH SAYA ---------- */
+async function loadLib() {
+  try {
+    const r = await call('listRph', { darjah: $('fDarjah').value, subjek: $('fSubjek').value, q: $('fQ').value });
+    const sel = $('fSubjek'), cur = sel.value; sel.innerHTML = '<option value="">Semua subjek</option>' + r.subjek.map(s => '<option>' + esc(s) + '</option>').join(''); sel.value = cur;
+    S.libIds = r.ids;
+    $('libBar').style.display = 'flex';
+    $('libBar').innerHTML = '<span style="flex:1"><b>' + r.total + '</b> RPH dijumpai' + (r.total > 200 ? ' <span class="muted">(dipaparkan 200 pertama; guna penapis)</span>' : '') + '</span>' + (r.total ? '<button class="btn btn-primary btn-sm" onclick="copyAll()">Salin semua (' + r.ids.length + ') ke RPH Saya</button>' : '');
+    $('libList').innerHTML = r.items.length ? r.items.map(x => '<div class="card">' + head(x) + '<details style="margin:8px 0"><summary>Lihat kandungan</summary>' + secs(x) + '</details><button class="btn btn-primary btn-sm" data-id="' + esc(x.master_id) + '" onclick="copyRph(this.dataset.id)">Salin ke RPH Saya</button></div>').join('') : '<div class="card muted">Pustaka masih kosong atau tiada padanan.</div>';
+  } catch (e) { toast(e.message, 'error'); }
+}
+async function copyAll() {
+  if (!S.libIds || !S.libIds.length || !confirm('Salin ' + S.libIds.length + ' RPH ke RPH Saya?')) return;
+  try { const r = await call('copyMany', { ids: S.libIds }); toast(r.count + ' RPH disalin' + (r.skipped ? ', ' + r.skipped + ' sudah ada' : '') + '.', 'success'); } catch (e) { toast(e.message, 'error'); }
+}
+async function copyRph(id) { try { await call('copyRph', { master_id: id }); toast('Disalin ke RPH Saya.', 'success'); } catch (e) { toast(e.message, 'error'); } }
+async function loadMine() { try { S.mine = (await call('listPersonal')).items; renderMine(); } catch (e) { toast(e.message, 'error'); } }
+function renderMine() {
+  $('mineList').innerHTML = S.mine.length ? S.mine.map(x => { const id = esc(x.personal_id); return '<div class="card"><label class="row"><input type="checkbox" data-id="' + id + '"> ' + head(x) + '</label><div class="row" style="margin:10px 0">' +
+    '<button class="btn btn-outline btn-sm" data-id="' + id + '" onclick="toggleEd(this.dataset.id)">Edit</button><button class="btn btn-accent btn-sm" data-id="' + id + '" onclick="printOne(this.dataset.id)">Pratonton &amp; Cetak</button><button class="btn btn-danger btn-sm" data-id="' + id + '" onclick="delMine(this.dataset.id)">Padam</button></div>' +
+    '<div id="ed-' + id + '" style="display:none">' + fieldsHtml(x) + '<button class="btn btn-primary btn-sm" data-id="' + id + '" onclick="saveMine(this.dataset.id)">Simpan</button></div></div>'; }).join('') : '<div class="card muted">Belum ada RPH. Salin dari Pustaka atau guna Tampal RPH.</div>';
+}
+function toggleEd(id) { const e = $('ed-' + id); e.style.display = e.style.display === 'none' ? 'block' : 'none'; }
+function selAll(on) { document.querySelectorAll('#mineList input[type=checkbox]').forEach(c => c.checked = on); }
+async function saveMine(id) {
+  const data = {}; $('ed-' + id).querySelectorAll('[data-k]').forEach(i => data[i.dataset.k] = i.value);
+  try { await call('savePersonal', { personal_id: id, data }); toast('Disimpan.', 'success'); loadMine(); } catch (e) { toast(e.message, 'error'); }
+}
+async function delMine(id) { if (!confirm('Padam RPH ini?')) return; try { await call('deletePersonal', { personal_id: id }); loadMine(); } catch (e) { toast(e.message, 'error'); } }
+function printSel() { const ids = [...document.querySelectorAll('#mineList input:checked')].map(c => c.dataset.id); if (!ids.length) return toast('Tandakan sekurang-kurangnya satu RPH.', 'error'); openBook(S.mine.filter(r => ids.indexOf(r.personal_id) > -1)); }
+function printOne(id) { openBook(S.mine.filter(r => r.personal_id === id)); }
+
+/* ---------- PROFIL ---------- */
+function renderProfil() {
+  $('pfForm').innerHTML = PF.map(f => '<div class="form-group"><label>' + f[1] + '</label><input class="form-control" dir="auto" data-k="' + f[0] + '" value="' + esc(S.profil[f[0]] || (f[0] === 'nama_guru' ? S.user.nama : '')) + '"' + (f[0] === 'institusi' ? ' placeholder="cth: JABATAN HAL EHWAL AGAMA ISLAM NEGERI SEMBILAN"' : '') + '></div>').join('');
+}
+async function saveProfil() {
+  const data = {}; $('pfForm').querySelectorAll('[data-k]').forEach(i => data[i.dataset.k] = i.value);
+  try { await call('saveProfil', { data }); S.profil = Object.assign(S.profil, data); toast('Profil disimpan.', 'success'); } catch (e) { toast(e.message, 'error'); }
+}
+
+/* ---------- TAMPAL RPH (PDF / WORD / EXCEL) ---------- */
+const LAB = [['subjek', 'mata\\s*pelajaran|subjek|مات\\s*ڤلاجرن'], ['tajuk_besar', 'tajuk\\s*besar|تاجوق\\s*بسر'], ['tajuk', 'tajuk\\s*kecil|tajuk|topik|تاجوق\\s*كچيل'], ['set_induksi', 'set\\s*induksi|سيت\\s*اينديكسي'], ['objektif', 'objektif|اوبجيكتيف'],
+  ['bbm', 'alat\\s*/?\\s*bahan[^:：]*|bahan\\s*bantu[^:：]*|bbm|الت\\s*/?\\s*باهن[^:：]*'], ['kemahiran', 'kemahiran|كماهيرن'], ['aktiviti', 'aktiviti|اكتيۏيتي'], ['refleksi', 'refleksi|ريفليكسي'], ['bidang', 'bidang|بيدڠ|بيداڠ'],
+  ['kelas', 'kelas|كلس'], ['tarikh_ajar', 'tarikh|تاريخ'], ['hari', 'hari|هاري'], ['minggu', 'minggu|ميڠݢو'], ['masa', 'masa|ماس']].map(a => [a[0], new RegExp('^\\s*(?:' + a[1] + ')\\s*(?:[:：]\\s*(.*))?$', 'i')]);
+const META = ['tarikh_ajar', 'hari', 'minggu'], CONT = ['subjek', 'tajuk', 'tajuk_besar', 'objektif', 'aktiviti'];
+function parseRphText(t) {
+  const out = [], meta = {}; let cur = null, key = null;
+  t.split(/\r?\n/).forEach(raw => {
+    const ln = raw.trim(); if (!ln) return;
+    let hit = null;
+    for (const a of LAB) { const m = ln.match(a[1]); if (m) { hit = [a[0], (m[1] || '').trim()]; break; } }
+    if (hit) {
+      if (hit[0] === 'subjek' && cur && CONT.some(x => cur[x])) { out.push(cur); cur = Object.assign({}, meta); }
+      cur = cur || {}; key = hit[0];
+      if (META.indexOf(key) > -1) meta[key] = hit[1];
+      cur[key] = ((cur[key] ? cur[key] + '\n' : '') + hit[1]).trim();
+    } else if (cur && key) cur[key] = (cur[key] + '\n' + ln).trim();
+    else { cur = { aktiviti: ln }; key = 'aktiviti'; }
+  });
+  if (cur) out.push(cur);
+  return out.filter(o => CONT.some(x => o[x])).map(o => { o.tajuk = o.tajuk || o.tajuk_besar || o.subjek || (o.aktiviti || '').split('\n')[0].slice(0, 80) || 'RPH'; return o; });
+}
+function parseTSV(t) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && cell === '') q = true;
+    else if (c === '\t') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+const TCOLS = ['darjah', 'subjek', 'minggu', 'tarikh_ajar', 'bidang', 'tajuk_besar', 'tajuk', 'objektif', 'set_induksi', 'bbm', 'kemahiran', 'aktiviti', 'pentaksiran', 'refleksi'];
+function parseAny(t) {
+  const ls = t.split(/\r?\n/).filter(x => x.trim());
+  if (ls.length && ls.filter(x => x.indexOf('\t') > -1).length >= ls.length * 0.5) {
+    let rows = parseTSV(t); if (rows.length && /^darjah$/i.test(rows[0][0].trim())) rows.shift();
+    return { mode: 'jadual', items: rows.map(r => { const o = {}; TCOLS.forEach((k, i) => o[k] = (r[i] || '').trim()); o.tajuk = o.tajuk || o.tajuk_besar; return o; }) };
+  }
+  return { mode: 'teks berlabel', items: parseRphText(t) };
+}
+function initPaste() { $('pTitle').textContent = S.role === 'SUPER_ADMIN' ? 'Tampal RPH ke Pustaka (semua guru boleh salin)' : 'Tampal RPH Saya'; }
+function previewImport() {
+  const r = parseAny($('pText').value); S.imp = r.items;
+  $('pInfo').innerHTML = S.imp.length ? 'Dikesan <b>' + S.imp.length + '</b> RPH (' + r.mode + '). Klik setiap tajuk untuk semak / betulkan sebelum simpan.' + (r.mode === 'teks berlabel' ? '<br><span class="muted">Jika sebahagian teks tersalah ruangan (lazim bagi PDF Jawi), betulkan di sini.</span>' : '') : 'Tiada RPH dikesan. Pastikan teks ditampal.';
+  $('pList').innerHTML = S.imp.map((o, i) => '<details data-i="' + i + '" ontoggle="fillImp(this)"><summary>' + (i + 1) + '. <span dir="auto">' + esc(o.tajuk) + '</span></summary><div></div></details>').join('');
+  $('pBtn').disabled = !S.imp.length;
+}
+function fillImp(d) { if (d.open && !d.dataset.f) { d.dataset.f = 1; d.lastElementChild.innerHTML = fieldsHtml(S.imp[d.dataset.i]); } }
+document.addEventListener('input', e => { const d = e.target.closest && e.target.closest('#pList details'); if (d && e.target.dataset.k) S.imp[d.dataset.i][e.target.dataset.k] = e.target.value; });
+async function doImport() {
+  const dd = $('pDarjah').value, ds = $('pSubjek').value.trim(), master = S.role === 'SUPER_ADMIN';
+  const rows = S.imp.map(o => Object.assign({}, o, { darjah: o.darjah || dd, subjek: o.subjek || ds }));
+  $('pBtn').disabled = true; let n = 0, k = 0;
+  try {
+    for (let i = 0; i < rows.length; i += 100) { const r = await call('importRph', { target: master ? 'master' : 'personal', rows: rows.slice(i, i + 100) }); n += r.imported; k += r.skipped; }
+    toast(n + ' RPH disimpan' + (k ? ', ' + k + ' dilangkau' + (master ? ' (darjah 1–5 wajib)' : '') : '') + '.', 'success');
+    if (!k) { $('pText').value = ''; $('pList').innerHTML = ''; $('pInfo').textContent = ''; S.imp = []; } else $('pBtn').disabled = false;
+  } catch (e) { toast(e.message + ' (' + n + ' sudah masuk)', 'error'); $('pBtn').disabled = false; }
+}
+
+/* ---------- ADMIN: PENGGUNA ---------- */
+async function loadUsers() {
+  try {
+    const r = await call('adminUsers'), pend = r.items.filter(u => u.status === 'MENUNGGU'), rest = r.items.filter(u => u.status !== 'MENUNGGU');
+    const b = $('tb-users'); if (b) b.textContent = 'Pengguna' + (pend.length ? ' (' + pend.length + ')' : '');
+    const btn = (u, s, l, c) => '<button class="btn ' + c + ' btn-sm" data-id="' + esc(u.user_id) + '" data-s="' + s + '" onclick="setStatus(this.dataset.id,this.dataset.s)">' + l + '</button>';
+    const pendHtml = pend.length ? '<div class="card pend"><h3>Menunggu pengesahan (' + pend.length + ')</h3>' + pend.map(u => '<div class="row" style="padding:10px 0;border-top:1px solid #fcd34d"><div style="flex:1;min-width:200px"><b>' + esc(u.nama) + '</b> • ' + esc(u.id_pengguna) + '<br><span class="muted">' + (u.telefon ? esc(u.telefon) + ' • ' : '') + 'daftar ' + esc(String(u.daftar).slice(0, 10)) + '</span></div>' + btn(u, 'AKTIF', '✔ Sahkan', 'btn-primary') + btn(u, 'DITOLAK', '✖ Tolak', 'btn-danger') + '</div>').join('') + '</div>' : '';
+    $('uList').innerHTML = pendHtml + (rest.length ? rest.map(u => '<div class="row" style="padding:10px 0;border-top:1px solid var(--border)"><div style="flex:1;min-width:200px"><b>' + esc(u.nama) + '</b> • ' + esc(u.id_pengguna) + '<br><span class="muted">' + esc(u.status || 'AKTIF') + (u.login ? ' • log masuk terakhir ' + esc(String(u.login).slice(0, 10)) : '') + '</span></div>' +
+      btn(u, (u.status || 'AKTIF') === 'AKTIF' ? 'DIGANTUNG' : 'AKTIF', (u.status || 'AKTIF') === 'AKTIF' ? 'Gantung' : 'Aktifkan', 'btn-outline') +
+      '<button class="btn btn-accent btn-sm" data-id="' + esc(u.user_id) + '" data-n="' + esc(u.id_pengguna) + '" onclick="resetPw(this.dataset.id,this.dataset.n)">Set semula kata laluan</button><button class="btn btn-danger btn-sm" data-id="' + esc(u.user_id) + '" data-n="' + esc(u.id_pengguna) + '" onclick="delUser(this.dataset.id,this.dataset.n)">Padam akaun</button></div>').join('') : (pend.length ? '' : '<span class="muted">Belum ada pengguna.</span>'));
+  } catch (e) { toast(e.message, 'error'); }
+}
+async function loadBank() {
+  try {
+    const r = await call('adminBankInfo'), by = {};
+    r.sets.forEach(x => { (by[x.darjah] = by[x.darjah] || []).push(x); });
+    $('bankList').innerHTML = ['1', '2', '3', '4', '5'].map(d => {
+      const a = by[d] || [];
+      if (!a.length) return '<div class="row" style="padding:10px 0;border-top:1px solid var(--border)"><div style="flex:1"><b>Darjah ' + d + '</b><br><span class="muted">Fail bank belum ditambah dalam Apps Script.</span></div></div>';
+      const j = a.reduce((n, x) => n + x.jumlah, 0), m = a.reduce((n, x) => n + x.dimuat, 0);
+      return '<div class="row" style="padding:10px 0;border-top:1px solid var(--border)"><div style="flex:1;min-width:220px"><b>Darjah ' + d + '</b> – ' + j + ' sesi<br><span class="muted">' + a.map(x => esc(x.subjek) + ' (' + x.jumlah + ')').join(' • ') + '<br>Telah dimuat: ' + m + ' / ' + j + '</span></div><button class="btn btn-primary btn-sm" data-d="' + d + '" onclick="loadBankD(this)">' + (m >= j ? 'Semak / kemas kini' : 'Muat ke pustaka') + '</button></div>';
+    }).join('');
+  } catch (e) { toast(e.message, 'error'); }
+}
+async function loadBankD(b) {
+  b.disabled = true; b.textContent = 'Memuat...';
+  try { const r = await call('adminBankLoad', { darjah: b.dataset.d, draf: $('bDraf').checked }); toast('Darjah ' + b.dataset.d + ': ' + r.tambah + ' ditambah, ' + r.langkau + ' sudah ada' + (r.diganti ? ', ' + r.diganti + ' diganti' : '') + '.', 'success'); } catch (e) { toast(e.message, 'error'); }
+  loadBank();
+}
+async function setStatus(id, s) { try { await call('adminSetStatus', { user_id: id, status: s }); loadUsers(); } catch (e) { toast(e.message, 'error'); } }
+async function delUser(id, n) {
+  if (!confirm('Padam akaun "' + n + '" secara KEKAL?\n\nSemua RPH Saya, profil dan peranti pengguna ini turut dipadam dan tidak boleh dikembalikan.')) return;
+  try { const r = await call('adminDeleteUser', { user_id: id }); $('uMsg').textContent = 'Akaun ' + n + ' dipadam (' + r.rph + ' RPH Saya turut dipadam).'; loadUsers(); } catch (e) { toast(e.message, 'error'); }
+}
+async function resetPw(id, n) { if (!confirm('Set semula kata laluan untuk ' + n + '?')) return; try { const r = await call('adminResetPw', { user_id: id }); $('uMsg').innerHTML = 'Kata laluan sementara untuk <b>' + esc(n) + '</b>: <b style="user-select:all">' + esc(r.password) + '</b> (beri kepada guru; minta tukar selepas log masuk)'; } catch (e) { toast(e.message, 'error'); } }
+
+/* ---------- SEMAK, BAIKI & TERBITKAN (PEMILIK) ---------- */
+const MFIELDS = [['darjah', 'Darjah (1-5)'], ['subjek', 'Mata pelajaran'], ['tajuk_besar', 'Tajuk besar'], ['tajuk', 'Tajuk kecil'], ['bidang', 'Bidang'], ['objektif', 'Objektif', 1], ['set_induksi', 'Set induksi', 1], ['bbm', 'Alat / bahan bantu mengajar', 1], ['kemahiran', 'Kemahiran', 1], ['aktiviti', 'Aktiviti', 1], ['pentaksiran', 'Pentaksiran', 1], ['refleksi', 'Refleksi', 1]];
+const E = { off: 0, items: [] };
+async function loadEdit(off) {
+  E.off = typeof off === 'number' ? off : 0;
+  try {
+    const sm = await call('adminMasterSummary');
+    $('sumList').innerHTML = sm.groups.length ? sm.groups.map(g => '<div class="row" style="padding:8px 0;border-top:1px solid var(--border)"><div style="flex:1;min-width:200px"><b>Darjah ' + esc(g.darjah) + ' – ' + esc(g.subjek) + '</b><br><span class="muted">' + g.terbit + ' terbit • ' + g.draf + ' draf' + (g.disunting ? ' • ' + g.disunting + ' telah disunting' : '') + '</span></div>' +
+      (g.draf ? '<button class="btn btn-primary btn-sm" data-d="' + esc(g.darjah) + '" data-s="' + esc(g.subjek) + '" data-st="TERBIT" onclick="pubGroup(this)">Terbitkan kepada guru</button>' : '') +
+      (g.terbit ? '<button class="btn btn-outline btn-sm" data-d="' + esc(g.darjah) + '" data-s="' + esc(g.subjek) + '" data-st="DRAF" onclick="pubGroup(this)">Sorokkan</button>' : '') + '</div>').join('') : '<span class="muted">Pustaka masih kosong. Muat dahulu dari tab Bank RPH.</span>';
+    const sel = $('eSubjek'), cur = sel.value; sel.innerHTML = '<option value="">Semua subjek</option>' + [...new Set(sm.groups.map(g => g.subjek))].map(s => '<option>' + esc(s) + '</option>').join(''); sel.value = cur;
+    const r = await call('adminMasterList', { darjah: $('eDarjah').value, subjek: $('eSubjek').value, status: $('eStatus').value, q: $('eQ').value, offset: E.off });
+    E.items = r.items;
+    $('eBar').textContent = r.total + ' RPH' + (r.total > r.n ? ' • paparan ' + (r.offset + 1) + '–' + Math.min(r.offset + r.n, r.total) : '');
+    $('eList').innerHTML = r.items.length ? r.items.map((x, i) => '<details data-i="' + i + '" ontoggle="fillEd(this)"><summary>' + (x.status === 'DRAF' ? '<span class="badge d">DRAF</span> ' : '<span class="badge t">TERBIT</span> ') + (String(x.disunting) === '1' ? '✎ ' : '') + head(x) + '</summary><div></div></details>').join('') : '<div class="card muted">Tiada RPH dijumpai.</div>';
+    $('ePage').innerHTML = (r.offset > 0 ? '<button class="btn btn-outline btn-sm" onclick="loadEdit(' + Math.max(0, r.offset - r.n) + ')">&larr; Sebelum</button>' : '') + (r.offset + r.n < r.total ? '<button class="btn btn-outline btn-sm" onclick="loadEdit(' + (r.offset + r.n) + ')">Seterusnya &rarr;</button>' : '');
+  } catch (e) { toast(e.message, 'error'); }
+}
+function fillEd(d) {
+  if (!d.open || d.dataset.f) return; d.dataset.f = 1;
+  const x = E.items[d.dataset.i], id = esc(x.master_id), b = (c, l, a) => '<button class="btn ' + c + ' btn-sm" data-id="' + id + '" onclick="' + a + '(this.dataset.id)">' + l + '</button>';
+  d.lastElementChild.innerHTML = fieldsHtml(x, MFIELDS) + '<div class="row">' + b('btn-primary', 'Simpan pembetulan', 'saveEd') + (x.status === 'DRAF' ? b('btn-accent', 'Terbitkan', 'pubOne') : b('btn-outline', 'Sorokkan (draf)', 'pubOne')) + b('btn-danger', 'Padam', 'delEd') + '</div>';
+}
+async function saveEd(id) {
+  const d = document.querySelector('#eList details[data-i="' + E.items.findIndex(x => x.master_id === id) + '"]'), data = {};
+  d.querySelectorAll('[data-k]').forEach(i => data[i.dataset.k] = i.value);
+  try { await call('adminMasterSave', { master_id: id, data }); toast('Pembetulan disimpan.', 'success'); loadEdit(E.off); } catch (e) { toast(e.message, 'error'); }
+}
+async function pubOne(id) { const x = E.items.find(y => y.master_id === id); try { await call('adminPublish', { ids: [id], status: x.status === 'DRAF' ? 'TERBIT' : 'DRAF' }); loadEdit(E.off); } catch (e) { toast(e.message, 'error'); } }
+async function delEd(id) { if (!confirm('Padam RPH ini daripada pustaka? (Jika bank dimuat semula, ia akan muncul semula.)')) return; try { await call('adminMasterDelete', { master_id: id }); loadEdit(E.off); } catch (e) { toast(e.message, 'error'); } }
+async function pubGroup(b) {
+  const st = b.dataset.st; if (st === 'TERBIT' && !confirm('Terbitkan semua RPH Darjah ' + b.dataset.d + ' – ' + b.dataset.s + ' kepada guru?')) return;
+  try { const r = await call('adminPublish', { darjah: b.dataset.d, subjek: b.dataset.s, status: st }); toast(r.n + ' RPH ' + (st === 'TERBIT' ? 'diterbitkan' : 'disorokkan') + '.', 'success'); loadEdit(E.off); } catch (e) { toast(e.message, 'error'); }
+}
+async function repGo(pratonton) {
+  const a = { cari: $('rCari').value, ganti: $('rGanti').value, darjah: $('eDarjah').value, subjek: $('eSubjek').value };
+  try {
+    const r = await call('adminReplace', Object.assign({ pratonton: true }, a));
+    $('rInfo').textContent = r.kali + ' kejadian dalam ' + r.rows + ' RPH' + (a.darjah || a.subjek ? ' (skop: ' + (a.darjah ? 'Darjah ' + a.darjah : 'semua darjah') + (a.subjek ? ', ' + a.subjek : '') + ')' : ' (semua RPH)') + '.';
+    if (pratonton || !r.rows) return;
+    if (!confirm('Ganti "' + a.cari + '" dengan "' + a.ganti + '" dalam ' + r.rows + ' RPH?')) return;
+    const x = await call('adminReplace', a); toast(x.kali + ' ejaan diganti dalam ' + x.rows + ' RPH.', 'success'); loadEdit(E.off);
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+const TH = { hijau: { n: 'Hijau Klasik', a: '#0f5c4a', b: '#b8913a', t: '#eaf3ee' }, biru: { n: 'Biru Diraja', a: '#1e3a8a', b: '#c9a227', t: '#e9eefb' }, maroon: { n: 'Maroon & Emas', a: '#7a1f3d', b: '#c9a24b', t: '#f8ecef' }, arang: { n: 'Arang Moden', a: '#1f2937', b: '#b08d57', t: '#f0f1f3' } };
+const TX = {
+  jawi: { title: 'رانچڠن ڤڠاجرن هارين', sub: 'كلس القرءان دان فرض عين (كافا)', year: 'تاهون', guru: 'نام ݢورو', kelas: 'كلس', sekolah: 'سكوله', bio: 'بيوداتا ݢورو', photo: 'سيلا تمڤل ݢمبر تركيني', b1: 'بوتيران ݢورو', ic: 'نومبور كاد ڤڠنالن', mula: 'تاريخ مولا برخدمت', lulus: 'كلولوسن / ڤنديديقن ترتيڠݢي', tel: 'نومبور تيليفون', alamat: 'علامت تمڤت تيڠݢل', b2: 'بوتيران تمڤت برتوݢس', nsek: 'نام سكوله', ksek: 'كود سكوله', asek: 'علامت سكوله', tsek: 'نومبور تيليفون سكوله', gb: 'نام ݢورو بسر', gp: 'نام ݢورو ڤڽلارس كافا',
+    tarikh: 'تاريخ', hari: 'هاري', minggu: 'ميڠݢو', fokus: 'فوكوس', kand: 'كندوڠن', cat: 'چاتتن', masa: 'ماس', kls: 'كلس', bidang: 'بيدڠ', subjek: 'مات ڤلاجرن', tb: 'تاجوق بسر', tk: 'تاجوق كچيل', obj: 'اوبجيكتيف ڤمبلاجرن: ڤد اخير ڤمبلاجرن موريد داڤت', akt: 'اكتيۏيتي', induksi: 'سيت اينديكسي', bbm: 'الت / باهن بنتو مڠاجر', kem: 'كماهيرن', ref: 'ريفليكسي', foot: 'رانچڠن ڤڠاجرن هارين (RPH) باݢي ݢورو كلس القرءان دان فرض عين (KAFA)' },
+  rumi: { title: 'RANCANGAN PENGAJARAN HARIAN', sub: 'KELAS AL-QURAN DAN FARDHU AIN (KAFA)', year: 'Tahun', guru: 'Nama Guru', kelas: 'Kelas', sekolah: 'Sekolah', bio: 'BIODATA GURU', photo: 'Sila tampal gambar terkini', b1: 'Butiran Guru', ic: 'No. Kad Pengenalan', mula: 'Tarikh Mula Berkhidmat', lulus: 'Kelulusan / Pendidikan Tertinggi', tel: 'No. Telefon', alamat: 'Alamat Tempat Tinggal', b2: 'Butiran Tempat Bertugas', nsek: 'Nama Sekolah', ksek: 'Kod Sekolah', asek: 'Alamat Sekolah', tsek: 'No. Telefon Sekolah', gb: 'Nama Guru Besar', gp: 'Nama Guru Penyelaras KAFA',
+    tarikh: 'Tarikh', hari: 'Hari', minggu: 'Minggu', fokus: 'Fokus', kand: 'Kandungan', cat: 'Catatan', masa: 'Masa', kls: 'Kelas', bidang: 'Bidang', subjek: 'Mata Pelajaran', tb: 'Tajuk Besar', tk: 'Tajuk Kecil', obj: 'Objektif: Pada akhir pembelajaran murid dapat', akt: 'Aktiviti', induksi: 'Set Induksi', bbm: 'Alat / Bahan Bantu Mengajar', kem: 'Kemahiran', ref: 'Refleksi', foot: 'RANCANGAN PENGAJARAN HARIAN (RPH) BAGI GURU KELAS AL-QURAN DAN FARDHU AIN (KAFA)' }
+};
+function star(c, op) { return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 100 100"><g fill="none" stroke="' + c + '" stroke-opacity="' + op + '" stroke-width="2.2"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>') + '")'; }
+
+function buildBook(list, o) {
+  const T = TH[o.tema] || TH.hijau, X = TX[o.dir], rtl = o.dir === 'jawi', P = S.profil || {}, e = esc;
+  const ol = t => { const a = String(t || '').split('\n').map(x => x.trim().replace(/^[\d\u0660-\u0669]+\s*[\.\)\-]\s*/, '')).filter(Boolean); return a.length ? '<ol>' + a.map(x => '<li>' + e(x) + '</li>').join('') + '</ol>' : ''; };
+  const pr = (l, v) => '<div class="f"><span class="l">' + l + ':</span> ' + e(v) + '</div>';
+  const sec = (l, v) => '<div class="s"><span class="l">' + l + '</span><div class="t">' + e(v || '') + '</div></div>';
+  const bn = (t, c) => '<div class="bn ' + (c || '') + '"><span>' + t + '</span></div>';
+  const crest = '<svg viewBox="0 0 100 100" width="26mm" height="26mm"><g fill="' + T.a + '"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="15" fill="' + T.b + '"/><circle cx="50" cy="50" r="8" fill="#fff"/></svg>';
+  const deco = '<div class="frame"></div><div class="frame2"></div><div class="bar"></div>';
+  const foot = '<div class="ft">' + X.foot + (P.institusi ? ' • ' + e(P.institusi) : '') + '</div>';
+  const line = (l, v) => '<div class="ln2"><span class="kk">' + l + ' :</span><span class="v">' + e(v) + '</span></div>';
+  const cover = '<section class="pg cv">' + deco + '<div class="in">' + crest + '<div class="inst">' + e(P.institusi || '') + '</div>' + bn(X.title, 'big') + '<div class="sub">' + X.sub + '</div><div class="yr">' + X.year + ' : ' + e(P.tahun || new Date().getFullYear()) + '</div><div class="info">' + line(X.guru, P.nama_guru || (S.user && S.user.nama)) + line(X.kelas, P.kelas_kafa) + line(X.sekolah, P.nama_sekolah) + '</div></div></section>';
+  const row = (l, v) => '<tr><td>' + l + ' :</td><td>' + e(v) + '</td></tr>';
+  const bio = '<section class="pg bio">' + deco + bn(X.bio, 'sm') + '<div class="ph">' + X.photo + '</div><table class="bt"><tr><th colspan="2">' + X.b1 + '</th></tr>' + row(X.guru, P.nama_guru || (S.user && S.user.nama)) + row(X.ic, P.no_kp) + row(X.mula, P.mula_khidmat) + row(X.lulus, P.kelulusan) + row(X.tel, P.no_tel) + row(X.alamat, P.alamat) +
+    '</table><table class="bt"><tr><th colspan="2">' + X.b2 + '</th></tr>' + row(X.nsek, P.nama_sekolah) + row(X.ksek, P.kod_sekolah) + row(X.asek, P.alamat_sekolah) + row(X.tsek, P.tel_sekolah) + row(X.gb, P.guru_besar) + row(X.gp, P.penyelaras) + '</table>' + foot + '</section>';
+  const ses = r => '<tr class="ses"><td>' + pr(X.masa, r.masa) + pr(X.kls, r.kelas) + pr(X.bidang, r.bidang) + '</td><td>' + pr(X.subjek, r.subjek) + (r.tajuk_besar ? pr(X.tb, r.tajuk_besar) : '') + pr(X.tk, r.tajuk) +
+    '<div class="s"><span class="l">' + X.obj + '</span>' + ol(r.objektif) + '</div><div class="s"><span class="l">' + X.akt + '</span>' + ol(r.aktiviti) + '</div></td><td>' + sec(X.induksi, r.set_induksi) + sec(X.bbm, r.bbm) + sec(X.kem, r.kemahiran) + sec(X.ref, r.refleksi) + '</td></tr>';
+  let pages = (o.cover ? cover : '') + (o.bio ? bio : '');
+  const wt = r => String(r.objektif || '').length + String(r.aktiviti || '').length + String(r.set_induksi || '').length * 0.6 + String(r.bbm || '').length * 0.5 + String(r.kemahiran || '').length * 0.4;
+  for (let i = 0; i < list.length;) {
+    const a = list[i], b = list[i + 1], two = b && wt(a) + wt(b) <= 1500, m = [X.tarikh + ': ' + e(a.tarikh_ajar), X.hari + ': ' + e(a.hari), X.minggu + ': ' + e(a.minggu)]; if (rtl) m.reverse();
+    pages += '<section class="pg rp' + (two ? '' : ' one') + '">' + deco + bn(X.title, 'sm') + '<div class="meta">' + m.map(x => '<span>' + x + '</span>').join('') + '</div><table class="rt"><thead><tr><th>' + X.fokus + '</th><th>' + X.kand + '</th><th>' + X.cat + '</th></tr></thead><tbody>' + ses(a) + (two ? ses(b) : '') + '</tbody></table>' + foot + '</section>';
+    i += two ? 2 : 1;
+  }
+  const sc = '<script>(function(){function fit(){document.querySelectorAll(".rp").forEach(function(pg){var t=pg.querySelector(".rt"),f=pg.querySelector(".ft"),fs=parseFloat(getComputedStyle(pg).fontSize),n=0;while(n++<40&&t.getBoundingClientRect().bottom>f.getBoundingClientRect().top-3&&fs>6){fs-=.4;pg.style.fontSize=fs+"px"}})}function zoom(){var z=Math.min(1,innerWidth/806);document.body.style.zoom=z<1?z:""}var r=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();r.then(function(){fit();zoom()});addEventListener("resize",zoom);addEventListener("beforeprint",function(){document.body.style.zoom=""});addEventListener("afterprint",zoom)})()<\/script>';
+  const css = '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:0}body{margin:0;background:#cbd5e1;font-family:"Noto Naskh Arabic","Plus Jakarta Sans",Arial,sans-serif;color:#111;--a:' + T.a + ';--b:' + T.b + ';--t:' + T.t + '}' +
+    '.pg{width:210mm;height:296.6mm;margin:8px auto;position:relative;padding:13mm 12mm 17mm;background:var(--t) ' + star(T.a, .09) + ';page-break-after:always;break-after:page;overflow:hidden;font-size:' + (rtl ? '10.5pt' : '9pt') + '}html,body{margin:0;padding:0}@media print{body{background:none}.pg{margin:0}.pg:last-child{page-break-after:auto;break-after:auto}}' +
+    '.bn{background:var(--a) ' + star('#fff', .2) + ';color:#fff;text-align:center;border-top:1.2mm solid var(--b);border-bottom:1.2mm solid var(--b);padding:5mm 4mm;font-weight:700;font-size:20pt}.bn.sm{font-size:18pt;padding:4mm}.bn.big{font-size:30pt;padding:12mm 4mm}' +
+    '.k .frame{position:absolute;inset:5mm;border:1mm solid var(--b);pointer-events:none}.k .frame2{position:absolute;inset:8mm;border:.3mm solid var(--a);pointer-events:none}.k .bar{display:none}' +
+    '.m .frame,.m .frame2{display:none}.m .pg{background:#fff;padding-inline-start:21mm}.m .bar{position:absolute;top:0;bottom:0;inset-inline-start:0;width:9mm;background:var(--a);border-inline-end:1.5mm solid var(--b)}.m .bn{background:none;color:var(--a);border:0;border-bottom:.8mm solid var(--b);text-align:start}' +
+    '.meta{display:flex;justify-content:space-between;margin:4mm 1mm 1mm;font-weight:700;color:var(--a);font-size:11pt}.rt{width:100%;border-collapse:collapse;margin-top:2mm;table-layout:fixed}.rt th{background:var(--a);color:#fff;padding:2mm;border:.3mm solid var(--a);font-size:11pt}' +
+    '.rt td{border:.3mm solid var(--a);vertical-align:top;padding:2mm 2.5mm;background:rgba(255,255,255,.85);height:109mm;overflow-wrap:anywhere}.rt th:nth-child(1),.rt td:nth-child(1){width:21%}.rt th:nth-child(2),.rt td:nth-child(2){width:50%}.rt th:nth-child(3),.rt td:nth-child(3){width:29%}.one .rt td{height:212mm}' +
+    '.f{margin-bottom:1.5mm}.l{font-weight:700;color:var(--a)}.s{margin-bottom:2.5mm}.s .l{display:block}.t{white-space:pre-wrap}ol{margin:0;padding-inline-start:5mm' + (rtl ? ';list-style-type:arabic-indic' : '') + '}li{margin-bottom:1mm}' +
+    '.ft{position:absolute;bottom:11.5mm;inset-inline:12mm;text-align:center;font-size:7.5pt;color:var(--a);border-top:.3mm solid var(--b);padding-top:1.5mm}' +
+    '.cv .in{text-align:center;padding-top:8mm}.inst{font-weight:700;color:var(--a);font-size:11pt;margin:4mm 0 14mm;min-height:6mm}.sub{font-size:19pt;font-weight:700;color:var(--a);margin:12mm 0 6mm}' +
+    '.yr{display:inline-block;background:#fff;border:.6mm solid var(--b);border-radius:3mm;padding:3mm 12mm;font-size:18pt;font-weight:700;color:var(--a);margin-bottom:20mm}' +
+    '.info{width:150mm;margin:0 auto;font-size:14pt}.ln2{display:flex;gap:4mm;align-items:flex-end;margin:7mm 0}.kk{font-weight:700;color:var(--a);min-width:30mm}.v{flex:1;border-bottom:.4mm solid var(--a);min-height:8mm;padding:0 2mm}' +
+    '.ph{width:36mm;height:46mm;margin:6mm auto 2mm;border:.6mm solid var(--b);border-radius:2mm;display:grid;place-items:center;text-align:center;font-size:8pt;color:#666;background:#fff;padding:2mm}' +
+    '.bt{width:100%;border-collapse:collapse;margin-top:5mm;font-size:11pt}.bt th{background:var(--a);color:#fff;padding:2.5mm;font-size:13pt}.bt td{border:.3mm solid var(--a);padding:2.5mm 3mm;background:#fff;height:11mm}.bt td:first-child{width:38%;font-weight:700;color:var(--a);background:var(--t)}';
+  return '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RPH KAFA</title><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet"><style>' + css + '</style></head><body class="' + o.gaya + '" dir="' + (rtl ? 'rtl' : 'ltr') + '">' + pages + sc + '</body></html>';
+}
+function openBook(list) {
+  S.bookList = list; const o = JSON.parse(localStorage.getItem('erph_o') || '{}');
+  $('oTema').value = o.tema || 'hijau'; $('oGaya').value = o.gaya || 'k'; $('oDir').value = o.dir || 'jawi'; $('oCover').checked = o.cover !== false; $('oBio').checked = o.bio !== false;
+  $('pv').style.display = 'flex'; rerender();
+}
+function bookOpts() { return { tema: $('oTema').value, gaya: $('oGaya').value, dir: $('oDir').value, cover: $('oCover').checked, bio: $('oBio').checked }; }
+function rerender() { const o = bookOpts(); localStorage.setItem('erph_o', JSON.stringify(o)); $('pvFrame').srcdoc = buildBook(S.bookList, o); }
+function openTab() {
+  const url = URL.createObjectURL(new Blob([buildBook(S.bookList, bookOpts())], { type: 'text/html' }));
+  if (!window.open(url, '_blank')) toast('Pelayar menyekat tab baharu. Benarkan pop-up, kemudian cuba lagi.', 'error');
+}
+function doPrint() { const w = $('pvFrame').contentWindow; w.focus(); w.print(); }
+
+function makeScene() {
+  const st = $('stage'), cols = [['#c4b5fd', '#7c3aed'], ['#f9a8d4', '#be185d'], ['#fde68a', '#d97706'], ['#a5b4fc', '#4338ca'], ['#fbcfe8', '#db2777']], n = window.innerWidth < 640 ? 7 : 12;
+  let h = '';
+  for (let i = 0; i < n; i++) { const s = 34 + Math.random() * 84, c = cols[i % cols.length]; h += '<div class="cw" style="--x:' + (Math.random() * 90) + '%;--y:' + (Math.random() * 86) + '%;--s:' + s.toFixed(0) + 'px;--p:' + (6 + Math.random() * 28).toFixed(0) + ';--d:' + (14 + Math.random() * 18).toFixed(0) + 's;--dl:-' + (Math.random() * 14).toFixed(1) + 's;--c1:' + c[0] + ';--c2:' + c[1] + '"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'; }
+  st.innerHTML = h;
+  const mv = (x, y) => { st.style.setProperty('--mx', x); st.style.setProperty('--my', y); };
+  window.addEventListener('pointermove', e => mv((e.clientX / innerWidth - .5) * 2, (e.clientY / innerHeight - .5) * 2));
+  window.addEventListener('deviceorientation', e => { if (e.gamma != null) mv(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+async function installApp() {
+  if (deferredPrompt) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $('insTxt').innerHTML = ios ? '<b>iPhone / iPad (Safari):</b><br>1. Tekan ikon <b>Kongsi</b> (kotak dengan anak panah ke atas).<br>2. Pilih <b>Tambah ke Skrin Utama</b>.<br>3. Tekan <b>Tambah</b>.' : '<b>Android (Chrome):</b><br>1. Tekan menu <b>⋮</b> di penjuru atas.<br>2. Pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>.<br>3. Tekan <b>Pasang</b>.';
+  $('ins').style.display = 'flex';
+}
+function loadCfg() { return new Promise(r => { const s = document.createElement('script'); s.src = 'config.js'; s.onload = s.onerror = () => r(); document.head.appendChild(s); }); }
+(async function init() {
+  $('oTema').innerHTML = Object.keys(TH).map(k => '<option value="' + k + '">' + TH[k].n + '</option>').join('');
+  makeScene();
+  if (isStandalone()) document.querySelectorAll('.inst').forEach(b => b.style.display = 'none');
+  if (!(window.google && google.script && google.script.run)) { // dihos di luar Apps Script (cth. GitHub Pages)
+    await loadCfg(); API_URL = window.ERPH_API || '';
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!/^https:\/\/script\.google\.com\//.test(API_URL)) toast('Pautan Apps Script belum ditetapkan dalam config.js', 'error');
+  }
+  try { const r = await call('getPublicInfo'); if (r.kod_wajib) $('rKodBox').style.display = 'block'; } catch (e) {}
+  if (S.token) { try { enter(await call('getSessionProfile')); return; } catch (e) {} }
+  navigate(START === 'register' || /daftar/.test(location.search) ? 'register' : (START === 'login' ? 'login' : 'landing'));
+})();
+</script>
+</body>
+</html>
