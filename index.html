@@ -62,6 +62,9 @@ body.sibuk #bar{display:block}@keyframes lari{from{background-position:-70% 0}to
 .site-foot{position:relative;z-index:1;text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:rgba(255,255,255,.75)}
 .site-foot .bantuan{margin-inline-start:4px}
 body.auth .site-foot{background:rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.15);color:#e9e5fb}body.auth .site-foot .bantuan{color:#86efac}
+.masa-tw{display:flex;gap:4px;align-items:center}.masa-tw select{flex:1;min-width:0;padding-inline:8px 4px}.masa-tw span{font-size:.85rem;color:var(--muted)}
+.tw-tag{display:inline-block;font-size:.66rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border-radius:5px;padding:0 6px;margin-inline-start:4px;vertical-align:1px}
+optgroup{font-weight:700;color:var(--primary-dark)}
 .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-inline-start:auto}
 .view{display:none}.view.active{display:block}
 .hero{background:linear-gradient(135deg,#5b21b6,#be185d);color:#fff;padding:64px 24px 72px;text-align:center}
@@ -115,11 +118,6 @@ details.zone .zbody p{font-size:.82rem;color:#7f1d1d;margin-bottom:10px;line-hei
 .amaran.kecil{font-size:.8rem;padding:8px 12px;margin:8px 0 12px;align-items:center;background:#fdfaf3}
 .amaran.kecil .ic{width:24px;height:24px;font-size:.85rem;background:transparent}
 .amaran.kecil .am-tajuk{display:inline;text-transform:none;letter-spacing:0;font-size:inherit}
-.amaran.panduan{border-inline-start-color:var(--primary);align-items:center}
-.amaran.panduan .ic{background:var(--soft);color:var(--primary)}
-.amaran.panduan .am-tajuk{color:var(--primary)}
-.amaran.panduan a.sini{color:var(--primary);font-weight:700;text-decoration:underline}
-.pd-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .amaran.hero-am{max-width:760px;margin:-36px auto 0;position:relative;z-index:2;box-shadow:var(--sh)}
 .auth-wrapper{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
 .auth-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;width:100%;max-width:420px;box-shadow:var(--sh-lg)}
@@ -301,7 +299,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </div></div></section>
 
 <section id="view-app" class="view"><div class="dash">
-  <div class="amaran panduan" id="panduanDash" role="note" style="display:none"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><div class="am-teks"><b class="am-tajuk">Tatacara Penggunaan Sistem</b><span id="pdTeks"></span><div class="pd-btn" id="pdBtn"><a class="btn btn-primary btn-xs" id="pdLihat" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>Lihat panduan</a><a class="btn btn-outline btn-xs" id="pdMuat" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Muat turun PDF</a></div></div></div>
   <div class="amaran" id="amaranDash" role="note"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><div class="am-teks"><b class="am-tajuk">Makluman Ketepatan Tulisan Jawi</b><span>Sistem ini tidak menjamin ketepatan sepenuhnya dalam membaca dan menulis tulisan Jawi. Pengguna dinasihatkan agar <b>menyemak dan membetulkan kandungan RPH terlebih dahulu</b> sebelum digunakan atau dicetak.</span></div><button class="x" onclick="tutupAmaran()" title="Tutup makluman" aria-label="Tutup makluman"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="card row progbar" id="progBar"></div>
   <div class="card row tabs" id="tabs" role="tablist"></div>
@@ -344,6 +341,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <!-- PROFIL -->
   <div id="p-profil" style="display:none"><div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> Latar Belakang / Biodata Guru</h3>
     <p class="hint">Digunakan untuk muka hadapan dan halaman biodata RPH. Semua ruangan boleh dikosongkan.</p>
+    <div class="form-group" style="max-width:520px"><label>Kumpulan takwim persekolahan 2027 (RPH KAFA JAKIM)</label>
+      <select class="form-control" id="pfKump" onchange="setKumpulan(this.value)"><option value="B">Kumpulan B – Johor, Melaka, N. Sembilan, Selangor, KL, Putrajaya, Perak, Pahang, P. Pinang, Perlis, Sabah, Sarawak, Labuan</option><option value="A">Kumpulan A – Kedah, Kelantan, Terengganu</option></select>
+      <div class="muted" style="font-size:.78rem;margin-top:4px">Menentukan senarai pilihan Tarikh dan Minggu dalam borang RPH. RPH KSRA, SAN dan SAKJ menggunakan Kumpulan B.</div></div>
     <div class="grid2" id="pfForm"></div>
     <div class="row" style="margin-top:4px"><button class="btn btn-primary btn-sm" onclick="saveProfil()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> Simpan Profil</button><button class="btn btn-outline btn-sm" onclick="openBook([])"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> Pratonton Muka Hadapan &amp; Biodata</button></div></div></div>
 
@@ -497,23 +497,6 @@ function setProg(k) {
 }
 function tunda(fn) { clearTimeout(tunda.t); tunda.t = setTimeout(() => fn(0), 450); } // cari semasa menaip, tanpa menghantar setiap huruf
 const kosong = (ic, t) => '<div class="card empty"><span class="big">' + ic + '</span>' + t + '</div>';
-// Kad "Tatacara Penggunaan" di muka hadapan. Pautan datang daripada Tetapan_Sistem > PANDUAN_URL.
-// Pautan Google Drive ditukar automatik: "Lihat" membuka pratonton, "Muat turun" terus memuat turun PDF.
-function paparPanduan() {
-  const u = /^https:\/\//i.test(S.panduan || '') || /^[\w.\/-]+\.pdf$/i.test(S.panduan || '') ? S.panduan : '', box = $('panduanDash');
-  if (!u) {
-    box.style.display = S.role === 'SUPER_ADMIN' ? 'flex' : 'none'; $('pdBtn').style.display = 'none';
-    $('pdTeks').textContent = 'Pautan PDF panduan belum ditetapkan. Isikan PANDUAN_URL dalam helaian Tetapan_Sistem (cth. pautan Google Drive yang dikongsi "sesiapa yang ada pautan"). Kad ini hanya dilihat oleh admin sehingga pautan diisi.';
-    return;
-  }
-  const id = /^https:\/\/(drive|docs)\.google\.com\//i.test(u) && ((/\/d\/([\w-]{20,})/.exec(u) || /[?&]id=([\w-]{20,})/.exec(u) || [])[1]);
-  const lihat = id ? 'https://drive.google.com/file/d/' + id + '/view' : u, muat = id ? 'https://drive.google.com/uc?export=download&id=' + id : u;
-  $('pdLihat').href = lihat; $('pdMuat').href = muat;
-  if (id) $('pdMuat').removeAttribute('download'); else $('pdMuat').setAttribute('download', '');
-  $('pdTeks').innerHTML = 'Kalau nak tengok tatacara penggunaan sistem, <a class="sini" target="_blank" rel="noopener">tekan di sini</a>. PDF panduan juga boleh dimuat turun.';
-  $('pdTeks').querySelector('a').href = lihat;
-  $('pdBtn').style.display = 'flex'; box.style.display = 'flex';
-}
 function tutupAmaran() { $('amaranDash').style.display = 'none'; try { sessionStorage.setItem('erph_am', '1'); } catch (e) {} } // muncul semula pada sesi seterusnya
 function showNav(on) { $('navGuest').style.display = on ? 'none' : 'flex'; $('navUser').style.display = on ? 'flex' : 'none'; }
 function busy(ev, on, label) {
@@ -525,50 +508,27 @@ function busy(ev, on, label) {
 function setWp(w) { ['wp1', 'wp2', 'wp3', 'wp4'].forEach(x => document.body.classList.remove(x)); document.body.classList.add(w); $('wpSel').value = w; localStorage.setItem('erph_wp', w); }
 
 // GEN berubah setiap kali akaun bertukar; jawapan milik akaun lama dibuang
-let GEN = 0, AKTIF_REQ = 0, AKTIF_KUNCI = 0, JAM = null, MULA = 0, CUBA_MSG = '';
+let GEN = 0, AKTIF_REQ = 0, AKTIF_KUNCI = 0, JAM = null, MULA = 0;
 // Tindakan yang menyimpan data: skrin dikunci seketika supaya tidak ditekan berulang kali
 const KUNCI_SKRIN = { register: 'Menghantar pendaftaran…', login: 'Sedang log masuk…', changePassword: 'Menukar kata laluan…', saveProfil: 'Menyimpan profil…', copyRph: 'Menyalin RPH…', copyMany: 'Menyalin semua RPH…', savePersonal: 'Menyimpan RPH…', deletePersonal: 'Memadam RPH…', importRph: 'Menyimpan RPH…', adminMasterSave: 'Menyimpan pembetulan…', adminMasterDelete: 'Memadam RPH…', adminReplace: 'Mencari dan mengganti ejaan…', adminPublish: 'Menerbitkan / menyorokkan RPH…', adminBankLoad: 'Memuat bank RPH…', adminSetStatus: 'Mengemas kini akaun…', adminDeleteUser: 'Memadam akaun…', adminResetPw: 'Menetapkan semula kata laluan…' };
 function muat(action) {
   document.body.classList.toggle('sibuk', AKTIF_REQ > 0);
   document.body.classList.toggle('kunci', AKTIF_KUNCI > 0);
-  if (!AKTIF_REQ) { clearInterval(JAM); JAM = null; CUBA_MSG = ''; return; }
+  if (!AKTIF_REQ) { clearInterval(JAM); JAM = null; return; }
   if (action) $('muatTxt').textContent = KUNCI_SKRIN[action] || 'Sistem sedang memuatkan data…';
   if (JAM) return;
   MULA = Date.now();
-  const tik = () => { const t = Math.floor((Date.now() - MULA) / 1000); $('muatSub').textContent = CUBA_MSG || (t < 8 ? 'Sila tunggu, jangan tekan berulang kali.' : 'Masih berjalan, jangan tutup halaman.') + (t ? ' (' + t + ' saat)' : ''); };
+  const tik = () => { const t = Math.floor((Date.now() - MULA) / 1000); $('muatSub').textContent = (t < 8 ? 'Sila tunggu, jangan tekan berulang kali.' : 'Masih berjalan, jangan tutup halaman.') + (t ? ' (' + t + ' saat)' : ''); };
   tik(); JAM = setInterval(tik, 1000);
 }
 const SENARAI = ['listRph', 'listPersonal', 'adminMasterList', 'adminMasterSummary', 'adminUsers', 'adminBankInfo'], TERKINI = {}, SEDANG = {};
 const TIADA = () => new Promise(() => {});
 function hantar(body) {
   return new Promise((res, rej) => {
-    const gagal = e => {
-      const err = new Error('Sambungan ke pelayan gagal. Semak internet anda dan cuba lagi.');
-      err.sibuk = /simultaneous|too many|serentak/i.test(String((e && e.message) || e || '')); // had serentak Apps Script: permintaan belum dijalankan
-      rej(err);
-    };
+    const gagal = () => rej(new Error('Sambungan ke pelayan gagal. Semak internet anda dan cuba lagi.'));
     if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(res).withFailureHandler(gagal).api(body);
     else fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).then(r => r.text()).then(res, gagal);
   });
-}
-// CUBA SEMULA AUTOMATIK apabila pelayan sibuk (ramai pengguna serentak).
-// - "Sistem sedang sibuk" bermaksud pelayan belum menyimpan apa-apa, jadi SEMUA tindakan selamat dicuba semula.
-// - Sambungan gagal: hanya tindakan MEMBACA dicuba semula (tindakan menyimpan mungkin sudah berjaya; elak salinan berganda).
-// Masa menunggu bertambah (2s, 4s, 8s) dengan sedikit rawak supaya pengguna tidak mencuba serentak sekali lagi.
-const BACA = SENARAI.concat(['getSessionProfile', 'getPublicInfo']), SIBUK_RE = /^Sistem sedang sibuk/, MAKS_CUBA = 4;
-const tidur = ms => new Promise(r => setTimeout(r, ms));
-async function hantarCuba(body, action, lapuk) {
-  for (let cuba = 1; ; cuba++) {
-    let txt = null, err = null;
-    try { txt = await hantar(body); } catch (e) { err = e; }
-    let ulang = false;
-    if (err) ulang = !!err.sibuk || BACA.indexOf(action) > -1;
-    else { try { const r = JSON.parse(txt); ulang = !r.ok && SIBUK_RE.test(r.error || ''); } catch (e) {} }
-    if (!ulang || cuba >= MAKS_CUBA || lapuk()) { if (err) throw err; return txt; }
-    CUBA_MSG = 'Pelayan sedang sibuk. Mencuba semula secara automatik (' + cuba + '/' + (MAKS_CUBA - 1) + '), jangan tutup halaman.';
-    $('muatSub').textContent = CUBA_MSG;
-    await tidur(Math.min(8000, 1000 * Math.pow(2, cuba)) + Math.random() * 1000);
-  }
 }
 function call(action, payload) {
   const body = JSON.stringify({ action, payload: payload || {}, token: S.token, deviceId: S.device }), senarai = SENARAI.indexOf(action) > -1;
@@ -579,7 +539,7 @@ function call(action, payload) {
   if (kunci) ++AKTIF_KUNCI;
   ++AKTIF_REQ; muat(action);
   const selesai = () => { delete SEDANG[body]; if (kunci) --AKTIF_KUNCI; --AKTIF_REQ; muat(); };
-  const p = hantarCuba(body, action, lapuk).then(txt => {
+  const p = hantar(body).then(txt => {
     selesai();
     if (lapuk()) return TIADA();
     let r; try { r = JSON.parse(txt); } catch (e) { throw new Error('Jawapan pelayan tidak sah. Semak pautan Apps Script.'); }
@@ -596,14 +556,13 @@ function resetState() {
   S.role = ''; S.user = null; S.profil = {}; S.mine = []; S.imp = []; S.bookList = []; S.libIds = []; S.mineOk = false; S.tukar = false; E.items = []; E.off = 0;
   ['tabs', 'libList', 'libBar', 'mineList', 'pList', 'pInfo', 'pfForm', 'bankList', 'sumList', 'eList', 'eBar', 'ePage', 'uList', 'uMsg', 'rInfo', 'pubAll', 'pwNote', 'pRules', 'rRules', 'navUserName'].forEach(i => $(i).textContent = '');
   ['lPass', 'pOld', 'pNew', 'rPass', 'rNama', 'rId', 'rTel', 'rKod', 'pText', 'pDarjah', 'pSubjek', 'fDarjah', 'fSubjek', 'fQ', 'eDarjah', 'eSubjek', 'eStatus', 'eQ', 'rCari', 'rGanti'].forEach(i => $(i).value = '');
-  $('panduanDash').style.display = 'none'; S.panduan = '';
   $('pBtn').disabled = true; $('pvFrame').srcdoc = ''; $('pv').style.display = 'none'; $('pwNote').style.display = 'none'; $('pwBack').style.display = 'block';
 }
 function clearSession() { resetState(); S.token = ''; localStorage.removeItem('erph_t'); showNav(false); document.body.className = ''; navigate('login'); }
 function handleLogout() { call('logout').catch(() => {}); clearSession(); navigate('landing'); } // keluar serta-merta
 function enter(r) {
-  S.role = r.role; S.panduan = r.panduan || ''; S.user = r.user; S.profil = r.profil || {}; S.tukar = !!r.tukar; $('navUserName').textContent = r.user.nama; $('navAv').textContent = (String(r.user.nama || '?').trim()[0] || '?').toUpperCase(); $('amaranDash').style.display = sessionStorage.getItem('erph_am') ? 'none' : 'flex';
-  showNav(true); document.body.classList.add('app'); setWp(localStorage.getItem('erph_wp') || 'wp1'); buildProgBar(); paparPanduan(); navigate('app'); if (S.tukar) forcePw(); else buildTabs();
+  S.role = r.role; S.user = r.user; S.profil = r.profil || {}; S.tukar = !!r.tukar; $('navUserName').textContent = r.user.nama; $('navAv').textContent = (String(r.user.nama || '?').trim()[0] || '?').toUpperCase(); $('amaranDash').style.display = sessionStorage.getItem('erph_am') ? 'none' : 'flex';
+  showNav(true); document.body.classList.add('app'); setWp(localStorage.getItem('erph_wp') || 'wp1'); buildProgBar(); navigate('app'); if (S.tukar) forcePw(); else buildTabs();
 }
 // Akaun ditukar dalam tab lain pada peranti yang sama: tab ini ikut akaun terkini
 window.addEventListener('storage', async e => {
@@ -666,6 +625,128 @@ function showTab(n) {
 function secs(r) { const B = BORANG[r.program], K = B ? B.map(f => f[0]).filter(k => ['darjah', 'subjek', 'tajuk'].indexOf(k) < 0) : SHOW; return K.filter(k => r[k]).map(k => '<div class="lbl">' + esc(((B || FIELDS).find(f => f[0] === k) || [0, k])[1]) + '</div><div class="rph-text" dir="auto">' + esc(r[k]) + '</div>').join(''); }
 function head(r) { return '<b dir="auto">' + (r.tajuk_besar && r.tajuk_besar !== r.tajuk ? esc(r.tajuk_besar) + ' › ' : '') + esc(r.tajuk) + '</b><span class="meta">Darjah ' + esc(r.darjah) + ' • <bdi>' + esc(mapel(r.subjek)) + '</bdi>' + (r.minggu ? ' • Minggu ' + esc(r.minggu) : '') + '</span>'; }
 const baris = v => String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
+/* ---------- TAKWIM PERSEKOLAHAN 2027 (senarai pilihan Hari, Tarikh, Minggu, Masa) ---------- */
+// Sumber: kalendar akademik KPM 2027 (sesi bermula Isnin, 4 Januari 2027). Kemas kini tarikh di sini jika takwim berubah.
+// Kumpulan A: Kedah, Kelantan, Terengganu (minggu Ahad–Khamis). Kumpulan B: negeri lain (minggu Isnin–Jumaat).
+const TAKWIM = {
+  tahun: 2027, mula: '2027-01-04',
+  A: { tamat: '2027-12-02', w0: 0, cuti: [['2027-03-05', '2027-03-14'], ['2027-05-21', '2027-06-05'], ['2027-08-27', '2027-09-04']] },
+  B: { tamat: '2027-12-03', w0: 1, cuti: [['2027-03-06', '2027-03-14'], ['2027-05-22', '2027-06-06'], ['2027-08-28', '2027-09-05']] }
+};
+const HARI_J = ['أحد', 'اثنين', 'ثلاث', 'رابو', 'خميس', 'جمعة', 'سبتو']; // ikut getUTCDay (0 = Ahad)
+const HARI_SUSUN = [1, 2, 3, 4, 5, 6, 0]; // paparan: Isnin dahulu
+const HARI_SAMA = { 'احد': 0, 'اثنين': 1, 'إثنين': 1, 'ثلاثاء': 2, 'ثلاث': 2, 'رابو': 3, 'اربعاء': 3, 'خميس': 4, 'جمعة': 5, 'جمعه': 5, 'سبتو': 6, 'سبت': 6, 'ahad': 0, 'isnin': 1, 'selasa': 2, 'rabu': 3, 'khamis': 4, 'jumaat': 5, 'sabtu': 6 };
+const BLN_H = ['محرم', 'صفر', 'ربيع الاول', 'ربيع الاخير', 'جمادى الاولى', 'جمادى الاخيرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذوالقعدة', 'ذوالحجة'];
+const pad2 = n => (n < 10 ? '0' : '') + n;
+const tsOf = s => { const a = s.split('-'); return Date.UTC(+a[0], a[1] - 1, +a[2]); };
+const fmtT = t => { const d = new Date(t); return pad2(d.getUTCDate()) + '/' + pad2(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear(); };
+const HARI_MS = 864e5;
+function kumpulan(pg) { if ((pg || S.prog) !== 'JAKIM') return 'B'; try { return localStorage.getItem('erph_kump') === 'A' ? 'A' : 'B'; } catch (e) { return 'B'; } }
+function setKumpulan(v) { try { localStorage.setItem('erph_kump', v === 'A' ? 'A' : 'B'); } catch (e) {} toast('Takwim ditetapkan kepada Kumpulan ' + (v === 'A' ? 'A' : 'B') + '.', 'success'); }
+const TW_CACHE = {};
+function takwim(g) {
+  if (TW_CACHE[g]) return TW_CACHE[g];
+  const K = TAKWIM[g], mula = tsOf(TAKWIM.mula), tamat = tsOf(K.tamat), cuti = K.cuti.map(c => [tsOf(c[0]), tsOf(c[1])]);
+  const isCuti = t => cuti.some(c => t >= c[0] && t <= c[1]);
+  const sekolah = t => { const d = new Date(t).getUTCDay(); return g === 'A' ? d <= 4 : d >= 1 && d <= 5; };
+  let w = mula; while (new Date(w).getUTCDay() !== K.w0) w -= HARI_MS;
+  const weeks = [], byDate = {};
+  for (; w <= tamat; w += 7 * HARI_MS) {
+    const hari = []; for (let i = 0; i < 7; i++) hari.push(w + i * HARI_MS);
+    if (!hari.some(t => t >= mula && t <= tamat && sekolah(t) && !isCuti(t))) continue; // minggu cuti penuh tidak dikira
+    const no = weeks.length + 1, ada = hari.filter(t => t >= mula && t <= tamat && !isCuti(t));
+    weeks.push({ no, days: ada, dari: ada[0], hingga: ada[ada.length - 1] });
+    ada.forEach(t => { byDate[fmtT(t)] = { no, dow: new Date(t).getUTCDay(), t }; });
+  }
+  return (TW_CACHE[g] = { weeks, byDate, total: weeks.length });
+}
+const mingguVal = (no, T, pg) => pg === 'SAKJ' ? no + '/' + T.total : String(no);
+const mingguNo = v => parseInt(String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10) || 0;
+function hariIdx(v) { const k = String(v || '').trim().toLowerCase().replace(/[أإآ]/g, 'ا'); return k in HARI_SAMA ? HARI_SAMA[k] : (HARI_J.map(x => x.replace(/[أإآ]/g, 'ا')).indexOf(k)); }
+function hijrah(t) {
+  try {
+    const p = {}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; });
+    return parseInt(p.day, 10) + ' ' + BLN_H[parseInt(p.month, 10) - 1] + ' ' + parseInt(p.year, 10);
+  } catch (e) { return ''; }
+}
+const opt = (v, l, sel) => '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(l) + '</option>';
+function twHari(v) {
+  const i = hariIdx(v), ada = i > -1 ? HARI_J[i] : '';
+  return '<select class="form-control" dir="rtl" data-k="hari" data-tw="hari">' + opt('', '— Pilih hari —') + (v && !ada ? opt(v, v, true) : '') + HARI_SUSUN.map(d => opt(HARI_J[d], HARI_J[d], HARI_J[d] === ada)).join('') + '</select>';
+}
+function twTarikhOpts(v, T, no) {
+  const bln = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'], grp = {};
+  T.weeks.filter(w => !no || w.no === no).forEach(w => w.days.forEach(t => { const m = new Date(t).getUTCMonth(); (grp[m] = grp[m] || []).push(t); }));
+  const vs = String(v || '').trim(), dalam = !!T.byDate[vs] && (!no || T.byDate[vs].no === no);
+  return opt('', no ? '— Pilih tarikh (Minggu ' + no + ') —' : '— Pilih tarikh —') + (vs && !dalam && !T.byDate[vs] ? opt(vs, vs, true) : '') +
+    Object.keys(grp).map(m => '<optgroup label="' + bln[m] + ' ' + TAKWIM.tahun + '">' + grp[m].map(t => { const s = fmtT(t); return opt(s, s + '  ·  ' + HARI_J[new Date(t).getUTCDay()], s === vs); }).join('') + '</optgroup>').join('');
+}
+function twTarikh(v, pg) {
+  const g = kumpulan(pg), T = takwim(g), d = T.byDate[String(v || '').trim()];
+  return '<select class="form-control" dir="ltr" data-k="tarikh_ajar" data-tw="tarikh" data-pg="' + pg + '" data-g="' + g + '">' + twTarikhOpts(v, T, d ? d.no : 0) + '</select>';
+}
+function twMinggu(v, pg) {
+  const g = kumpulan(pg), T = takwim(g), n = mingguNo(v), sah = n >= 1 && n <= T.total && String(v).trim() === mingguVal(n, T, pg);
+  return '<select class="form-control" dir="ltr" data-k="minggu" data-tw="minggu" data-pg="' + pg + '" data-g="' + g + '">' + opt('', '— Pilih minggu —') + (v && !sah ? opt(v, v, true) : '') +
+    T.weeks.map(w => opt(mingguVal(w.no, T, pg), 'Minggu ' + w.no + '  ·  ' + fmtT(w.dari).slice(0, 5) + ' – ' + fmtT(w.hingga).slice(0, 5), sah && w.no === n)).join('') + '</select>';
+}
+// Masa: pilih "Mula" dan "Tamat"; nilai disimpan mengikut format templat program
+const MASA_LANGKAH = []; for (let m = 7 * 60; m <= 19 * 60; m += 15) MASA_LANGKAH.push(m);
+const jam = m => (Math.floor(m / 60) % 12 || 12) + '.' + pad2(m % 60);
+const sufR = m => m < 720 ? 'pg' : m < 840 ? 'tgh' : 'ptg', sufJ = m => m < 720 ? 'ڤاݢي' : m < 840 ? 'تڠه هاري' : 'ڤتڠ';
+function fmtMasa(a, b, pg) {
+  if (pg === 'SAN') return jam(a) + ' - ' + jam(b);
+  if (pg === 'SAKJ') return jam(a) + '-' + jam(b) + ' ' + sufJ(b);
+  return jam(a) + ' ' + sufR(a) + ' - ' + jam(b) + ' ' + sufR(b);
+}
+function bacaMasa(v) {
+  const s = String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), out = [];
+  s.replace(/(\d{1,2})[.:](\d{2})/g, (_, h, m) => { h = +h; if (h < 7) h += 12; out.push(h * 60 + +m); });
+  return out.length === 2 && out[1] > out[0] ? out : null;
+}
+function twMasa(v, pg) {
+  const m = bacaMasa(v), sel = (tw, cur) => '<select class="form-control" dir="ltr" data-tw="' + tw + '" data-pg="' + pg + '">' + opt('', tw === 'mula' ? '— Mula —' : '— Tamat —') + MASA_LANGKAH.map(x => opt(x, jam(x) + ' ' + sufR(x), x === cur)).join('') + '</select>';
+  return '<div class="masa-tw">' + sel('mula', m && m[0]) + '<span title="hingga">–</span>' + sel('tamat', m && m[1]) + '</div><input type="hidden" data-k="masa" value="' + esc(v) + '">' +
+    (v && !m ? '<div class="muted" style="font-size:.76rem;margin-top:3px">Nilai semasa: <bdi>' + esc(v) + '</bdi></div>' : '');
+}
+function twHtml(k, v, pg) { return k === 'hari' ? twHari(v) : k === 'tarikh_ajar' ? twTarikh(v, pg) : k === 'minggu' ? twMinggu(v, pg) : twMasa(v, pg); }
+// Penyelarasan: pilih tarikh -> minggu, hari (dan tarikh Hijrah) diisi sendiri; pilih minggu -> senarai tarikh ditapis
+function twSet(el, v) {
+  if (!el) return;
+  if (![...el.options].some(o => o.value === v)) el.add(new Option(v, v), 1);
+  el.value = v; el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function twIsiTarikh(box, t) {
+  const tk = box.querySelector('[data-k=tarikh_ajar]'), T = takwim(tk ? tk.dataset.g : 'B'), d = tk && T.byDate[fmtT(t)];
+  if (tk) twSet(tk, fmtT(t));
+  const mg = box.querySelector('[data-k=minggu]'); if (mg && d) twSet(mg, mingguVal(d.no, T, mg.dataset.pg));
+  twSet(box.querySelector('[data-k=hari]'), HARI_J[new Date(t).getUTCDay()]);
+  const hj = box.querySelector('[data-k=tarikh_hijrah]');
+  if (hj && (!hj.value || hj.dataset.auto === '1')) { const h = hijrah(t); if (h) { hj.value = h; hj.dataset.auto = '1'; hj.dispatchEvent(new Event('input', { bubbles: true })); } }
+}
+document.addEventListener('change', e => {
+  const el = e.target, tw = el.dataset && el.dataset.tw; if (!tw) return;
+  const box = el.closest('.grid2'); if (!box) return;
+  const tk = box.querySelector('[data-k=tarikh_ajar]'), mg = box.querySelector('[data-k=minggu]'), hr = box.querySelector('[data-k=hari]');
+  const T = takwim((tk || mg || {}).dataset ? (tk || mg).dataset.g || 'B' : 'B');
+  if (tw === 'tarikh') { const d = T.byDate[el.value]; if (d) twIsiTarikh(box, d.t); }
+  else if (tw === 'minggu') {
+    const no = mingguNo(el.value), w = T.weeks.find(x => x.no === no);
+    if (tk && w) {
+      const lama = T.byDate[tk.value], kekal = lama && lama.no === no;
+      tk.innerHTML = twTarikhOpts(kekal ? tk.value : '', T, no);
+      if (!kekal) { const i = hr ? hariIdx(hr.value) : -1, t = i > -1 && w.days.find(x => new Date(x).getUTCDay() === i); if (t) twIsiTarikh(box, t); else twSet(tk, ''); }
+    }
+  } else if (tw === 'hari') {
+    const i = hariIdx(el.value), no = mg ? mingguNo(mg.value) : (tk && T.byDate[tk.value] ? T.byDate[tk.value].no : 0), w = T.weeks.find(x => x.no === no);
+    const t = w && i > -1 && w.days.find(x => new Date(x).getUTCDay() === i); if (t) twIsiTarikh(box, t);
+  } else if (tw === 'mula' || tw === 'tamat') {
+    const wrap = el.closest('.form-group'), a = wrap.querySelector('[data-tw=mula]'), b = wrap.querySelector('[data-tw=tamat]'), h = wrap.querySelector('[data-k=masa]');
+    if (a.value && (!b.value || +b.value <= +a.value)) b.value = String(Math.min(+a.value + 30, MASA_LANGKAH[MASA_LANGKAH.length - 1]));
+    if (a.value && b.value && +b.value > +a.value) { h.value = fmtMasa(+a.value, +b.value, el.dataset.pg); h.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+});
+const TW_K = ['hari', 'tarikh_ajar', 'minggu', 'masa'];
 function fieldsHtml(o, F) {
   return '<div class="grid2">' + (F || borang(o.program || S.prog)).map(f => {
     const k = f[0], v = o[k], lbl = '<label>' + f[1] + '</label>';
@@ -673,6 +754,7 @@ function fieldsHtml(o, F) {
       const ada = baris(v), semua = f[3].concat(ada.filter(x => f[3].indexOf(x) < 0));
       return '<div class="form-group penuh">' + lbl + '<div class="cek" dir="rtl">' + semua.map(x => '<label><input type="checkbox" value="' + esc(x) + '"' + (ada.indexOf(x) > -1 ? ' checked' : '') + ' onchange="tanda(this)"> ' + esc(x) + '</label>').join('') + '</div><input type="hidden" data-k="' + k + '" value="' + esc(ada.join('\n')).replace(/\n/g, '&#10;') + '"></div>';
     }
+    if (!f[2] && TW_K.indexOf(k) > -1) { const pg = o.program || S.prog; return '<div class="form-group">' + lbl.replace('</label>', (k === 'tarikh_ajar' ? ' <span class="tw-tag">Takwim ' + TAKWIM.tahun + (pg === 'JAKIM' ? ' · Kump. ' + kumpulan(pg) : '') + '</span>' : '') + '</label>') + twHtml(k, v, pg) + '</div>'; }
     return '<div class="form-group' + (f[2] ? ' penuh' : '') + '">' + lbl + (f[2] ? '<textarea class="form-control" rows="3" dir="auto" data-k="' + k + '">' + esc(v) + '</textarea>'
       : '<input class="form-control" dir="auto" data-k="' + k + '"' + (k === 'subjek' ? ' list="mapelList"' : '') + ' value="' + esc(k === 'subjek' ? mapel(v) : v) + '"' + (f[3] ? ' placeholder="' + esc(f[3]) + '"' : '') + '>') + '</div>';
   }).join('') + '</div>';
@@ -763,6 +845,7 @@ function printOne(id) { openBook(S.mine.filter(r => r.personal_id === id), S.pro
 
 /* ---------- PROFIL ---------- */
 function renderProfil() {
+  $('pfKump').value = kumpulan('JAKIM');
   $('pfForm').innerHTML = PF.map(f => '<div class="form-group"><label>' + f[1] + '</label><input class="form-control" dir="auto" data-k="' + f[0] + '" value="' + esc(S.profil[f[0]] || (f[0] === 'nama_guru' ? S.user.nama : '')) + '"' + (f[0] === 'institusi' ? ' placeholder="cth: JABATAN HAL EHWAL AGAMA ISLAM NEGERI SEMBILAN"' : '') + '></div>').join('');
 }
 async function saveProfil() {
