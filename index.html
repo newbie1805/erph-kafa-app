@@ -211,7 +211,19 @@ body.auth .auth-card{background:rgba(255,255,255,.92);backdrop-filter:blur(14px)
 /* ===== TELEFON ===== */
 .navbar{padding-top:max(10px,env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
-@media (max-width:640px){
+/* ===== Panduan penggunaan (PDF dari Google Drive) ===== */
+.btn-panduan{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;border-color:transparent;box-shadow:0 4px 12px -4px rgba(109,40,217,.55)}.btn-panduan:hover{filter:brightness(1.08)}
+.panduan-bar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:var(--r);background:linear-gradient(135deg,#6d28d9,#a21caf 60%,#db2777);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 24px -10px rgba(109,40,217,.7)}
+.panduan-bar:hover{filter:brightness(1.06)}.panduan-bar .pb-ic{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18)}.panduan-bar .pb-ic .ico{width:22px;height:22px}
+.panduan-bar .pb-t{flex:1;min-width:0}.panduan-bar b{display:block;font-size:1rem}.panduan-bar small{display:block;font-size:.8rem;opacity:.9}
+.panduan-bar .pb-go{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:#fff;color:var(--primary-dark);font-weight:800;font-size:.82rem}
+#pdModal{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:10px;background:rgba(20,10,45,.6)}#pdModal.on{display:flex}
+#pdModal .pd-box{width:100%;max-width:920px;height:100%;max-height:96vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sh-lg)}
+#pdModal .pd-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(90deg,#f5f3ff,#fdf2f8);border-bottom:1px solid var(--border)}#pdModal .pd-bar b{flex:1;min-width:0;color:var(--primary-dark);font-size:.98rem;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdModal iframe{flex:1;width:100%;border:0;background:#f4f2fb}
+.auth-help .pd-link{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--primary);cursor:pointer;margin-inline-end:8px}
+@media (max-width:640px){#navPanduan{display:none}.panduan-bar small{display:none}
+
   .navbar{padding-left:12px;padding-right:12px}.nav-inner{gap:6px}
   #navUser{width:100%;justify-content:flex-end;flex-wrap:nowrap}#navUser .user-chip{margin-inline-end:auto}#navUserName,.nav-sep,#navUser .t{display:none}#wpSel{max-width:96px}
   .dash{padding:0 10px;margin:12px auto 28px}.container{padding:28px 14px}
@@ -249,6 +261,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
       <option value="wp1">Senja</option><option value="wp2">Lautan</option><option value="wp3">Mawar</option><option value="wp4">Kristal</option></select>
     <button class="btn btn-outline btn-xs" onclick="navigate('pw')" title="Tukar kata laluan"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"> Kata Laluan</span></button>
     <button class="btn btn-outline btn-xs inst" onclick="installApp()"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="t"> Pasang App</span></button>
+    <button class="btn btn-panduan btn-xs" id="navPanduan" onclick="bukaPanduan()" title="Panduan penggunaan sistem"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="t"> Panduan</span></button>
     <a class="btn btn-outline btn-xs" href="https://wa.me/601127317473?text=Assalamualaikum%20Akmal%2C%20saya%20pengguna%20Sistem%20e-RPH%20KAFA%20dan%20ingin%20bertanya%20mengenai%20" target="_blank" rel="noopener" title="Bantuan melalui WhatsApp: 011-27317473 (Akmal)"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="t"> Bantuan</span></a>
     <button class="btn btn-soft-danger btn-xs" onclick="handleLogout()"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg></span> Log Keluar</button>
   </div>
@@ -274,7 +287,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <div class="form-group"><label>Kata laluan</label><input class="form-control" id="lPass" type="password" required autocomplete="current-password"></div>
     <button class="btn btn-primary btn-full">Log Masuk</button></form>
   <div class="auth-switch">Belum ada akaun? <a onclick="navigate('register')">Daftar</a></div>
-  <div class="auth-help">Perlukan bantuan? <a class="bantuan" href="https://wa.me/601127317473?text=Assalamualaikum%20Akmal%2C%20saya%20pengguna%20Sistem%20e-RPH%20KAFA%20dan%20ingin%20bertanya%20mengenai%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp 011-27317473 (Akmal)</a></div>
+  <div class="auth-help"><a class="pd-link" id="loginPanduan" style="display:none" onclick="bukaPanduan()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> Panduan penggunaan</a>Perlukan bantuan? <a class="bantuan" href="https://wa.me/601127317473?text=Assalamualaikum%20Akmal%2C%20saya%20pengguna%20Sistem%20e-RPH%20KAFA%20dan%20ingin%20bertanya%20mengenai%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp 011-27317473 (Akmal)</a></div>
 </div></div></section>
 
 <section id="view-register" class="view"><div class="auth-wrapper"><div class="auth-card">
@@ -302,6 +315,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </div></div></section>
 
 <section id="view-app" class="view"><div class="dash">
+  <button type="button" class="panduan-bar" id="panduanBar" onclick="bukaPanduan()"><span class="pb-ic"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="pb-t"><b>Panduan Penggunaan e-RPH</b><small>Langkah demi langkah: log masuk hingga RPH siap dicetak</small></span><span class="pb-go">Buka ›</span></button>
   <div class="amaran" id="amaranDash" role="note"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><div class="am-teks"><b class="am-tajuk">Makluman Ketepatan Tulisan Jawi</b><span>Sistem ini tidak menjamin ketepatan sepenuhnya dalam membaca dan menulis tulisan Jawi. Pengguna dinasihatkan agar <b>menyemak dan membetulkan kandungan RPH terlebih dahulu</b> sebelum digunakan atau dicetak.</span></div><button class="x" onclick="tutupAmaran()" title="Tutup makluman" aria-label="Tutup makluman"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="card row progbar" id="progBar"></div>
   <div class="card row tabs" id="tabs" role="tablist"></div>
@@ -388,6 +402,10 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <button class="btn btn-outline btn-sm" onclick="$('pv').style.display='none'"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg> Tutup</button></span>
 </div><div class="amaran kecil" role="note"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><div class="am-teks"><b class="am-tajuk">Makluman Ketepatan Tulisan Jawi.</b> <span>Ketepatan tulisan Jawi tidak dijamin sepenuhnya. Sila semak dan betulkan kandungan sebelum digunakan.</span></div></div><iframe id="pvFrame"></iframe></div>
 <div id="ins"><div class="box"><h3><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Pasang sebagai aplikasi</h3><div id="insTxt" class="muted" style="margin:10px 0 14px;line-height:1.7"></div><button class="btn btn-primary btn-full" onclick="$('ins').style.display='none'">Faham</button></div></div>
+<div id="pdModal" role="dialog" aria-modal="true" aria-label="Panduan Penggunaan e-RPH" onclick="if(event.target===this)tutupPanduan()"><div class="pd-box">
+  <div class="pd-bar"><b><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> Panduan Penggunaan e-RPH</b><a class="btn btn-outline btn-xs" id="pdTab" href="#" target="_blank" rel="noopener">Tab baharu</a><button class="btn btn-outline btn-xs" onclick="tutupPanduan()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg> Tutup</button></div>
+  <iframe id="pdFrame" title="Panduan Penggunaan e-RPH" allow="autoplay"></iframe>
+</div></div>
 <div id="toast"></div>
 <script>
 const START = '<?= startView ?>';
@@ -410,6 +428,22 @@ const PF = [['nama_guru', 'Nama guru'], ['no_kp', 'No. kad pengenalan (pilihan)'
   ['nama_sekolah', 'Nama sekolah'], ['kod_sekolah', 'Kod sekolah'], ['alamat_sekolah', 'Alamat sekolah'], ['tel_sekolah', 'No. telefon sekolah'], ['guru_besar', 'Nama guru besar'], ['penyelaras', 'Nama guru penyelaras KAFA'],
   ['kelas_kafa', 'Kelas'], ['tahun', 'Tahun'], ['institusi', 'Institusi / jabatan (atas muka hadapan)']];
 
+// ----- Panduan penggunaan: pautan dari Tetapan_Sistem > PANDUAN_URL (Google Drive). Dibaca terus dari Drive, tiada muat turun.
+let PANDUAN_PUB = '';
+function panduanLink() { return String(S.panduan || PANDUAN_PUB || '').trim(); }
+function driveId(u) { const m = String(u).match(/\/file\/d\/([\w-]{10,})|[?&]id=([\w-]{10,})/); return m ? (m[1] || m[2]) : ''; }
+function bukaPanduan() {
+  const u = panduanLink();
+  if (!u) { toast(S.role === 'SUPER_ADMIN' ? 'Panduan belum ditetapkan. Jalankan pasangPanduan() dalam Apps Script, atau isi PANDUAN_URL dalam helaian Tetapan_Sistem.' : 'Panduan belum tersedia. Sila hubungi admin.', 'error'); return; }
+  const id = driveId(u);
+  if (!id) { window.open(u, '_blank', 'noopener'); return; } // bukan Google Drive: buka terus
+  $('pdTab').href = 'https://drive.google.com/file/d/' + id + '/view';
+  const src = 'https://drive.google.com/file/d/' + id + '/preview';
+  if ($('pdFrame').getAttribute('src') !== src) $('pdFrame').setAttribute('src', src);
+  $('pdModal').classList.add('on');
+}
+function tutupPanduan() { $('pdModal').classList.remove('on'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('pdModal') && $('pdModal').classList.contains('on')) tutupPanduan(); });
 function toast(m, t) { const e = $('toast'); e.textContent = m; e.className = t || ''; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 4500); }
 function navigate(v) { document.querySelectorAll('.view').forEach(e => e.classList.remove('active')); $('view-' + v).classList.add('active'); document.body.classList.toggle('auth', v === 'login' || v === 'register'); window.scrollTo(0, 0); }
 const MAPEL = [
@@ -564,7 +598,7 @@ function resetState() {
 function clearSession() { resetState(); S.token = ''; localStorage.removeItem('erph_t'); showNav(false); document.body.className = ''; navigate('login'); }
 function handleLogout() { call('logout').catch(() => {}); clearSession(); navigate('landing'); } // keluar serta-merta
 function enter(r) {
-  S.role = r.role; S.user = r.user; S.profil = r.profil || {}; S.tukar = !!r.tukar; $('navUserName').textContent = r.user.nama; $('navAv').textContent = (String(r.user.nama || '?').trim()[0] || '?').toUpperCase(); $('amaranDash').style.display = sessionStorage.getItem('erph_am') ? 'none' : 'flex';
+  S.role = r.role; S.user = r.user; S.profil = r.profil || {}; S.tukar = !!r.tukar; S.panduan = r.panduan || ''; $('navUserName').textContent = r.user.nama; $('navAv').textContent = (String(r.user.nama || '?').trim()[0] || '?').toUpperCase(); $('amaranDash').style.display = sessionStorage.getItem('erph_am') ? 'none' : 'flex';
   showNav(true); document.body.classList.add('app'); setWp(localStorage.getItem('erph_wp') || 'wp1'); buildProgBar(); navigate('app'); if (S.tukar) forcePw(); else buildTabs();
 }
 // Akaun ditukar dalam tab lain pada peranti yang sama: tab ini ikut akaun terkini
@@ -1240,7 +1274,7 @@ function loadCfg() { return new Promise(r => { const s = document.createElement(
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
     if (!/^https:\/\/script\.google\.com\//.test(API_URL)) toast('Pautan Apps Script belum ditetapkan dalam config.js', 'error');
   }
-  call('getPublicInfo').then(r => { if (r.kod_wajib) $('rKodBox').style.display = 'block'; }).catch(() => {}); // tidak melambatkan paparan
+  call('getPublicInfo').then(r => { if (r.kod_wajib) $('rKodBox').style.display = 'block'; if (r.panduan) { PANDUAN_PUB = r.panduan; $('loginPanduan').style.display = 'inline-flex'; } }).catch(() => {}); // tidak melambatkan paparan
   if (S.token) {
     try { enter(await call('getSessionProfile')); } catch (e) { if (S.token) { toast(e.message, 'error'); navigate('login'); } }
   } else navigate(START === 'register' || /daftar/.test(location.search) ? 'register' : (START === 'login' ? 'login' : 'landing'));
