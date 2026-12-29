@@ -1,0 +1,76 @@
+<!-- ============================================================
+     BUTANG "PANDUAN" e-RPH  (buka PDF panduan dari Google Drive)
+     1) Tukar PANDUAN_DRIVE_ID di bawah kepada ID fail PDF anda.
+     2) Tampal blok ini di dalam fail HTML halaman pengguna,
+        betul-betul sebelum tag </body>.
+     Butang akan muncul di bar atas, di sebelah butang Log Keluar.
+     ============================================================ -->
+<style>
+  button.erph-pbtn{display:inline-flex!important;align-items:center;gap:6px;height:38px;padding:0 14px!important;border-radius:12px!important;border:0!important;background:linear-gradient(135deg,#6d28d9,#db2777)!important;color:#fff!important;font-family:inherit;font-weight:700!important;font-size:14px!important;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(109,40,217,.25)}
+  .erph-pbtn:active{transform:scale(.97)}
+  .erph-pbtn--float{position:fixed;top:12px;right:12px;z-index:9998}
+  .erph-pmodal{position:fixed;inset:0;z-index:9999;display:none;background:rgba(20,10,45,.6);padding:12px}
+  .erph-pmodal.is-open{display:flex;align-items:center;justify-content:center}
+  .erph-pmodal__box{width:100%;max-width:900px;height:100%;max-height:96vh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .erph-pmodal__bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(90deg,#f5f0ff,#fdf2f8);border-bottom:1px solid #ece7fb}
+  .erph-pmodal__bar b{flex:1;font-size:15px;color:#2e1065}
+  .erph-pmodal__bar a,.erph-pmodal .erph-pmodal__bar button{height:34px;padding:0 12px;border-radius:10px;border:1.5px solid #ddd6fe;background:#fff;color:#5b21b6;font:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .erph-pmodal iframe{flex:1;width:100%;border:0;background:#f4f2fb}
+</style>
+
+<div class="erph-pmodal" id="erphPanduanModal" role="dialog" aria-modal="true" aria-label="Panduan Penggunaan e-RPH">
+  <div class="erph-pmodal__box">
+    <div class="erph-pmodal__bar">
+      <b>📖 Panduan Penggunaan e-RPH</b>
+      <a id="erphPanduanTab" href="#" target="_blank" rel="noopener">Tab baharu</a>
+      <button type="button" id="erphPanduanTutup">✕ Tutup</button>
+    </div>
+    <iframe id="erphPanduanFrame" title="Panduan Penggunaan e-RPH" allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  // >>> TUKAR INI: ID fail PDF panduan dalam Google Drive <<<
+  var PANDUAN_DRIVE_ID = 'https://drive.google.com/file/d/12_uiVFwTeb2ULjMKDh_LyAT47LEZDUO3/view?usp=sharing';
+
+  var viewUrl = 'https://drive.google.com/file/d/' + PANDUAN_DRIVE_ID + '/view';
+  var embedUrl = 'https://drive.google.com/file/d/' + PANDUAN_DRIVE_ID + '/preview';
+  var modal = document.getElementById('erphPanduanModal');
+  var frame = document.getElementById('erphPanduanFrame');
+  document.getElementById('erphPanduanTab').href = viewUrl;
+
+  function buka(){ if(!frame.src) frame.src = embedUrl; modal.classList.add('is-open'); }
+  function tutup(){ modal.classList.remove('is-open'); }
+  document.getElementById('erphPanduanTutup').addEventListener('click', tutup);
+  modal.addEventListener('click', function(e){ if(e.target === modal) tutup(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') tutup(); });
+
+  // Cipta butang dan letak di sebelah butang "Log Keluar" (jika dijumpai);
+  // jika tiada, butang terapung di penjuru kanan atas.
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'erph-pbtn'; btn.innerHTML = '📖 Panduan';
+  btn.setAttribute('aria-label', 'Buka panduan penggunaan');
+  btn.addEventListener('click', buka);
+
+  function pasang(){
+    var logKeluar = Array.prototype.find.call(document.querySelectorAll('button, a'),
+      function(el){ return /log\s*keluar/i.test(el.textContent || ''); });
+    if (logKeluar && logKeluar.parentNode) {
+      logKeluar.parentNode.insertBefore(btn, logKeluar);
+    } else {
+      btn.classList.add('erph-pbtn--float');
+      document.body.appendChild(btn);
+    }
+  }
+  // Tunggu sebentar kerana bar atas mungkin dibina selepas log masuk
+  var cuba = 0;
+  (function tunggu(){
+    var ada = Array.prototype.some.call(document.querySelectorAll('button, a'),
+      function(el){ return /log\s*keluar/i.test(el.textContent || ''); });
+    if (ada || cuba++ > 20) pasang(); else setTimeout(tunggu, 300);
+  })();
+  window.bukaPanduanERPH = buka; // boleh dipanggil dari mana-mana butang lain
+})();
+</script>
+<!-- ================= TAMAT BUTANG PANDUAN ================= -->
